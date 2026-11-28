@@ -1,23 +1,48 @@
 import React from 'react';
 import { ERA_INFO, SimulationSnapshot } from '../types/game';
+import { AQUARIUM_TIER_MAP } from '../data/store';
 import {
   Pause,
   Play,
+  FastForward,
   Volume2,
   VolumeX,
-  Maximize2,
+  RotateCcw,
+  Coins,
+  Zap,
+  ZoomIn,
+  ZoomOut,
+  Droplets,
+  Wind,
+  Fish,
+  Dna,
 } from 'lucide-react';
+import {
+  UiButton,
+  UiIcon,
+  UiIconSocket,
+  UiMeter,
+  UiNineSlicePanel,
+  UiPriceCapsule,
+} from './UiKit';
 
 interface TopHudProps {
   snapshot: SimulationSnapshot;
   muted: boolean;
   onTogglePause: () => void;
-  onSetSpeed: (speed: number) => void;
+  onSetSpeed: (speed: 1 | 2 | 5) => void;
   onToggleMute: () => void;
+  onZoomIn?: () => void;
+  onZoomOut?: () => void;
   onResetCamera: () => void;
 }
 
-const SPEEDS = [1, 2, 5, 10];
+function formatCompact(n: number): string {
+  if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
+  if (n >= 1e4) return `${(n / 1e3).toFixed(1)}k`;
+  return Math.round(n).toLocaleString();
+}
 
 export const TopHud: React.FC<TopHudProps> = ({
   snapshot,
@@ -25,169 +50,308 @@ export const TopHud: React.FC<TopHudProps> = ({
   onTogglePause,
   onSetSpeed,
   onToggleMute,
+  onZoomIn,
+  onZoomOut,
   onResetCamera,
 }) => {
-  const eraInfo = ERA_INFO[snapshot.era];
-
-  const qualityLabel =
+  const eraMeta = ERA_INFO[snapshot.era];
+  const tierDef = AQUARIUM_TIER_MAP[snapshot.aquariumTier];
+  const waterColor =
     snapshot.waterQuality >= 70
-      ? 'text-emerald-300'
+      ? '#34d399'
       : snapshot.waterQuality >= 40
-      ? 'text-amber-300'
-      : 'text-rose-300';
-
-  const stabilityLabel =
-    snapshot.stability >= 70
-      ? 'text-teal-300'
-      : snapshot.stability >= 40
-      ? 'text-amber-300'
-      : 'text-rose-300';
+      ? '#fbbf24'
+      : '#fb7185';
+  const oxygenColor =
+    snapshot.oxygen >= 65
+      ? '#38bdf8'
+      : snapshot.oxygen >= 35
+      ? '#fbbf24'
+      : '#fb7185';
+  const energyDeficit = snapshot.energyConsumed > snapshot.energyProduced;
+  const biomassPct =
+    snapshot.maxBiomass > 0
+      ? Math.round((snapshot.currentBiomass / snapshot.maxBiomass) * 100)
+      : 0;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-20 flex items-center justify-between gap-3 px-3 sm:px-5 py-2.5 bg-[#071822]/90 backdrop-blur-md border-b border-teal-200/15">
-      {/* Zone 1: Brand & Era */}
-      <div className="flex items-center gap-2.5 min-w-0 shrink-0">
-        <div className="h-9 rounded-md bg-white px-1.5 py-0.5 shadow-sm ring-1 ring-teal-200/30 flex items-center justify-center shrink-0">
-          <img
-            src="/assets/aistudio/Carpocalypse__Aquarium_Apocalypse_a86ea692.png"
-            alt="CARPOCALYPSE"
-            className="h-full w-auto object-contain select-none"
-            draggable={false}
-          />
-        </div>
-        <span className="hidden sm:inline font-display font-bold text-base lg:text-lg tracking-tight text-slate-50 whitespace-nowrap">
-          CARPOCALYPSE
-        </span>
-        <span className="hidden md:inline text-xs text-slate-400 whitespace-nowrap">
-          Day <strong className="font-mono-num text-slate-100">{snapshot.day}</strong>
-          {' · '}
-          Era {eraInfo.roman}: <span className="text-teal-200">{eraInfo.name}</span>
-          {snapshot.prestige.universeNumber > 1 && ` · Universe ${snapshot.prestige.universeNumber}`}
-        </span>
-      </div>
-
-      {/* Zone 2: Core Metrics */}
-      <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm overflow-x-auto no-scrollbar">
-        <div className="whitespace-nowrap shrink-0">
-          <span className="text-slate-400 mr-1.5">EP</span>
-          <span className="font-mono-num font-semibold text-amber-300">
-            {snapshot.mode === 'sandbox' ? '∞' : snapshot.evolutionPoints.toLocaleString()}
-          </span>
-        </div>
-        <div className="whitespace-nowrap shrink-0">
-          <span className="text-slate-400 mr-1.5">CC</span>
-          <span className="font-mono-num font-semibold text-emerald-300">
-            {snapshot.mode === 'sandbox'
-              ? '∞'
-              : snapshot.carpCoins >= 1e6
-              ? `${(snapshot.carpCoins / 1e6).toFixed(2)}M`
-              : snapshot.carpCoins >= 1e4
-              ? `${(snapshot.carpCoins / 1e3).toFixed(1)}k`
-              : snapshot.carpCoins.toLocaleString()}
-          </span>
-        </div>
-        <div className="whitespace-nowrap shrink-0" title={`Biomass: ${snapshot.currentBiomass} / ${snapshot.maxBiomass}`}>
-          <span className="text-slate-400 mr-1.5">Pop</span>
-          <span
-            className={`font-mono-num font-semibold ${
-              snapshot.overcrowded ? 'text-rose-400' : 'text-slate-100'
-            }`}
-          >
-            {snapshot.totalPopulation.toLocaleString()}/{snapshot.maxPopulation.toLocaleString()}
-          </span>
-          {snapshot.overcrowded && (
-            <span className="ml-1.5 text-[11px] font-semibold text-amber-300">
-              Overcrowded
-            </span>
-          )}
-        </div>
-        <div className="hidden xl:block whitespace-nowrap shrink-0">
-          <span className="text-slate-400 mr-1.5">Biomass</span>
-          <span
-            className={`font-mono-num font-semibold ${
-              snapshot.currentBiomass > snapshot.maxBiomass ? 'text-rose-400' : 'text-cyan-200'
-            }`}
-          >
-            {Math.round(snapshot.currentBiomass)}/{snapshot.maxBiomass}
-          </span>
-        </div>
-        {snapshot.energyConsumed > 0 && (
-          <div className="hidden xl:block whitespace-nowrap shrink-0">
-            <span className="text-slate-400 mr-1.5">Power</span>
-            <span
-              className={`font-mono-num font-semibold ${
-                snapshot.energyConsumed > snapshot.energyProduced ? 'text-rose-400' : 'text-cyan-300'
-              }`}
-            >
-              {snapshot.energyConsumed}/{snapshot.energyProduced}W
+    <header className="fixed top-0 inset-x-0 z-20 pointer-events-none px-1.5 sm:px-3 pt-1">
+      <UiNineSlicePanel
+        chrome="top_hud"
+        borderScale={0.78}
+        fallbackClassName="rounded-2xl bg-[#071822]/90 backdrop-blur-md border border-teal-200/20 shadow-xl"
+        className="pointer-events-auto max-w-[1440px] mx-auto px-2 sm:px-3 py-1 flex items-center justify-between gap-2"
+      >
+        {/* Left: Brand Logo & Era / Tier Context */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <img
+              src="/assets/aistudio/Carpocalypse__Aquarium_Apocalypse_a86ea692.png"
+              alt="CARPOCALYPSE"
+              className="h-8 sm:h-9 w-auto object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
+            />
+            <span className="hidden lg:inline text-xs font-medium text-teal-200/90 truncate">
+              Era {eraMeta.roman}: {eraMeta.name}
+              {tierDef ? ` · T${tierDef.tier}` : ''}
             </span>
           </div>
-        )}
-        <div className="hidden sm:block whitespace-nowrap shrink-0">
-          <span className="text-slate-400 mr-1.5">Stability</span>
-          <span className={`font-mono-num font-semibold ${stabilityLabel}`}>
-            {snapshot.stability}%
-          </span>
-        </div>
-        <div className="hidden lg:block whitespace-nowrap shrink-0">
-          <span className="text-slate-400 mr-1.5">Water</span>
-          <span className={`font-mono-num font-semibold ${qualityLabel}`}>
-            {snapshot.waterQuality}%
-          </span>
-        </div>
-      </div>
 
-      {/* Zone 3: Speed & Viewport Controls */}
-      <div className="flex items-center gap-1.5 shrink-0">
-        <button
-          type="button"
-          onClick={onTogglePause}
-          aria-label={snapshot.paused ? 'Resume simulation' : 'Pause simulation'}
-          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0f2938] hover:bg-[#16384b] border border-teal-200/15 text-slate-100 transition-colors cursor-pointer"
-        >
-          {snapshot.paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-        </button>
+          <span className="hidden md:inline-block h-4 w-px bg-teal-200/20" />
 
-        <div className="hidden sm:flex items-center gap-0.5 p-0.5 rounded-lg bg-[#0d2330] border border-teal-200/15">
-          {SPEEDS.map((spd) => {
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-300 font-mono-num shrink-0">
+            <span className="text-slate-400">Day</span>
+            <span className="text-slate-100 font-semibold">{snapshot.day}</span>
+          </div>
+
+          {snapshot.mode === 'sandbox' && (
+            <span className="text-[11px] font-semibold text-amber-300 shrink-0">SANDBOX</span>
+          )}
+        </div>
+
+        {/* Center: Compact Live Metrics with Illustrated Icons & Meter Track */}
+        <div className="flex items-center gap-2 sm:gap-3.5 text-xs overflow-x-auto no-scrollbar">
+          {/* CarpCoins */}
+          <UiPriceCapsule className="shrink-0">
+            <UiIcon
+              id="carp_coin"
+              size={16}
+              fallback={<Coins className="w-3.5 h-3.5 text-amber-400" />}
+            />
+            <span className="text-amber-200 font-semibold">
+              {snapshot.mode === 'sandbox' ? '∞' : formatCompact(snapshot.carpCoins)}
+            </span>
+            <span className="text-[10px] text-amber-300/80 hidden sm:inline">CC</span>
+            <span
+              className={`hidden xl:inline text-[11px] ${
+                snapshot.ccIncomePerSec >= 0 ? 'text-emerald-300' : 'text-rose-300'
+              }`}
+            >
+              ({snapshot.ccIncomePerSec >= 0 ? '+' : ''}
+              {snapshot.ccIncomePerSec.toFixed(1)}/s)
+            </span>
+          </UiPriceCapsule>
+
+          {/* Evolution Points */}
+          <div className="flex items-center gap-1.5 font-mono-num shrink-0" title="Evolution Points">
+            <UiIcon
+              id="evolution"
+              size={18}
+              fallback={<Dna className="w-3.5 h-3.5 text-cyan-300" />}
+            />
+            <span className="text-cyan-200 font-semibold">
+              {snapshot.mode === 'sandbox' ? '∞' : formatCompact(snapshot.evolutionPoints)}
+            </span>
+            <span className="text-[10px] text-slate-400 hidden sm:inline">EP</span>
+          </div>
+
+          {/* Population */}
+          <div
+            className="flex items-center gap-1.5 font-mono-num shrink-0"
+            title={`Population & Biomass (${biomassPct}% of capacity)`}
+          >
+            <UiIcon
+              id="population"
+              size={18}
+              fallback={<Fish className="w-3.5 h-3.5 text-slate-200" />}
+            />
+            <span className="text-slate-100 font-semibold">{snapshot.totalPopulation}</span>
+            <span
+              className={`hidden md:inline text-[10px] ${
+                biomassPct > 90
+                  ? 'text-rose-300'
+                  : biomassPct > 70
+                  ? 'text-amber-300'
+                  : 'text-slate-400'
+              }`}
+            >
+              ({biomassPct}%)
+            </span>
+          </div>
+
+          {/* Water Quality with Live Meter Track */}
+          <div
+            className="hidden sm:flex items-center gap-1.5 font-mono-num shrink-0"
+            title={`Water Quality: ${snapshot.waterQuality}%`}
+          >
+            <UiIcon
+              id="water_quality"
+              size={18}
+              fallback={<Droplets className="w-3.5 h-3.5 text-teal-300" />}
+            />
+            <div className="hidden lg:block w-14">
+              <UiMeter
+                value={snapshot.waterQuality}
+                color={waterColor}
+                height={12}
+                ariaLabel="Water quality"
+              />
+            </div>
+            <span className="font-semibold text-slate-100">{snapshot.waterQuality}%</span>
+          </div>
+
+          {/* Oxygen with Live Meter Track */}
+          <div
+            className="hidden md:flex items-center gap-1.5 font-mono-num shrink-0"
+            title={`Oxygen Saturation: ${Math.round(snapshot.oxygen)}%`}
+          >
+            <UiIcon
+              id="oxygen"
+              size={18}
+              fallback={<Wind className="w-3.5 h-3.5 text-sky-300" />}
+            />
+            <div className="hidden xl:block w-14">
+              <UiMeter
+                value={snapshot.oxygen}
+                color={oxygenColor}
+                height={12}
+                ariaLabel="Oxygen level"
+              />
+            </div>
+            <span className="font-semibold text-sky-200">{Math.round(snapshot.oxygen)}%</span>
+          </div>
+
+          {/* Power Grid (visible when equipment draws power) */}
+          {(snapshot.energyConsumed > 0 || snapshot.energyProduced > 20) && (
+            <div
+              className="hidden xl:flex items-center gap-1 font-mono-num shrink-0"
+              title="Aquarium Electrical Power Grid"
+            >
+              <Zap
+                className={`w-3.5 h-3.5 ${energyDeficit ? 'text-rose-400' : 'text-cyan-400'}`}
+              />
+              <span className={`font-semibold ${energyDeficit ? 'text-rose-400' : 'text-cyan-200'}`}>
+                {snapshot.energyConsumed}/{snapshot.energyProduced}W
+              </span>
+            </div>
+          )}
+
+          {/* Passed Inspections Counter */}
+          {snapshot.passedInspections.length > 0 && (
+            <div
+              className="hidden 2xl:flex items-center gap-1 text-amber-200 font-semibold font-mono-num shrink-0"
+              title="Passed Aquarium Inspections"
+            >
+              <UiIcon id="inspection" size={16} />
+              <span className="text-[11px]">{snapshot.passedInspections.length}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Right: Speed, Zoom & Audio Controls */}
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={onTogglePause}
+            aria-label={snapshot.paused ? 'Resume simulation' : 'Pause simulation'}
+            title={snapshot.paused ? 'Resume' : 'Pause'}
+            className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 cursor-pointer"
+          >
+            <UiIconSocket size={32} active={snapshot.paused}>
+              {snapshot.paused ? (
+                <UiIcon
+                  id="play"
+                  size={16}
+                  fallback={<Play className="w-3.5 h-3.5 text-amber-300" />}
+                />
+              ) : (
+                <UiIcon
+                  id="pause"
+                  size={16}
+                  fallback={<Pause className="w-3.5 h-3.5 text-slate-100" />}
+                />
+              )}
+            </UiIconSocket>
+          </button>
+
+          {([1, 2, 5] as const).map((spd) => {
             const active = !snapshot.paused && snapshot.speed === spd;
             return (
-              <button
+              <UiButton
                 key={spd}
                 type="button"
+                variant="compact"
+                active={active}
                 onClick={() => onSetSpeed(spd)}
-                className={`px-2.5 h-8 rounded-md text-xs font-mono-num font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'bg-teal-500 text-slate-950 font-semibold'
-                    : 'text-slate-300 hover:text-white hover:bg-[#143345]'
-                }`}
+                aria-label={`Set simulation speed to ${spd}x`}
+                className="min-h-[30px] px-1.5 text-[11px] font-mono-num"
               >
-                {spd}×
-              </button>
+                {spd === 5 && (
+                  <UiIcon
+                    id="fast_forward"
+                    size={13}
+                    fallback={<FastForward className="w-3 h-3" />}
+                  />
+                )}
+                <span>{spd}x</span>
+              </UiButton>
             );
           })}
+
+          {onZoomOut && (
+            <button
+              type="button"
+              onClick={onZoomOut}
+              aria-label="Zoom out"
+              title="Zoom out"
+              className="hidden sm:inline-flex min-w-[32px] min-h-[32px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 cursor-pointer"
+            >
+              <UiIconSocket size={30}>
+                <UiIcon
+                  id="zoom_out"
+                  size={16}
+                  fallback={<ZoomOut className="w-3.5 h-3.5 text-slate-200" />}
+                />
+              </UiIconSocket>
+            </button>
+          )}
+
+          {onZoomIn && (
+            <button
+              type="button"
+              onClick={onZoomIn}
+              aria-label="Zoom in"
+              title="Zoom in"
+              className="hidden sm:inline-flex min-w-[32px] min-h-[32px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 cursor-pointer"
+            >
+              <UiIconSocket size={30}>
+                <UiIcon
+                  id="zoom_in"
+                  size={16}
+                  fallback={<ZoomIn className="w-3.5 h-3.5 text-slate-200" />}
+                />
+              </UiIconSocket>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onResetCamera}
+            aria-label="Reset camera view"
+            title="Reset camera"
+            className="hidden md:inline-flex min-w-[32px] min-h-[32px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 cursor-pointer"
+          >
+            <UiIconSocket size={30}>
+              <RotateCcw className="w-3.5 h-3.5 text-cyan-200" />
+            </UiIconSocket>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleMute}
+            aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+            title={muted ? 'Unmute' : 'Mute'}
+            className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 cursor-pointer"
+          >
+            <UiIconSocket size={30} active={!muted}>
+              {muted ? (
+                <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5 text-cyan-200" />
+              )}
+            </UiIconSocket>
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={onResetCamera}
-          title="Fit aquarium view"
-          aria-label="Reset camera view"
-          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0f2938] hover:bg-[#16384b] border border-teal-200/15 text-slate-200 transition-colors cursor-pointer"
-        >
-          <Maximize2 className="w-4 h-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={onToggleMute}
-          title={muted ? 'Unmute audio' : 'Mute audio'}
-          aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-          className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0f2938] hover:bg-[#16384b] border border-teal-200/15 text-slate-200 transition-colors cursor-pointer"
-        >
-          {muted ? <VolumeX className="w-4 h-4 text-slate-400" /> : <Volume2 className="w-4 h-4 text-teal-300" />}
-        </button>
-      </div>
+      </UiNineSlicePanel>
     </header>
   );
 };

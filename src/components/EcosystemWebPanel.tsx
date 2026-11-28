@@ -3,7 +3,8 @@ import { ERA_INFO, EraId, SimulationSnapshot } from '../types/game';
 import { RESOURCES, RESOURCE_MAP } from '../data/resources';
 import { getSpeciesByConsumes, getSpeciesByProduces } from '../data/species';
 import { CarpPortrait } from './CarpPortrait';
-import { ArrowRight, Plus, X } from 'lucide-react';
+import { ArrowRight, Plus, X, Network } from 'lucide-react';
+import { UiIcon, UiNineSlicePanel, UiTab } from './UiKit';
 
 interface EcosystemWebPanelProps {
   snapshot: SimulationSnapshot;
@@ -55,52 +56,52 @@ export const EcosystemWebPanel: React.FC<EcosystemWebPanelProps> = ({
     .join(' ');
 
   return (
-    <div className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[980px] max-w-[96vw] flex flex-col rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl overflow-hidden">
-      <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-teal-200/12">
-        <div>
-          <h2 className="font-display text-lg font-semibold text-slate-50">Interactive Ecosystem Web</h2>
-          <p className="text-xs text-slate-400">
-            Trace causal chains from resource to carp to inevitable secondary crisis. Highlighted nodes indicate bottlenecks.
-          </p>
+    <UiNineSlicePanel
+      chrome="dialog"
+      borderScale={0.9}
+      fallbackClassName="rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl"
+      className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[980px] max-w-[96vw] flex flex-col overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-cyan-200/15">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <UiIcon
+            id="ecosystem"
+            size={26}
+            fallback={<Network className="w-5 h-5 text-teal-300" />}
+          />
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold text-slate-50">Interactive Ecosystem Web</h2>
+            <p className="text-xs text-slate-300">
+              Trace causal chains from resource to carp to inevitable secondary crisis. Highlighted nodes indicate bottlenecks.
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close ecosystem web"
-          className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#112d3d] cursor-pointer"
+          className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#112d3d]/80 cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* Era Tabs */}
-      <div className="flex items-center gap-1.5 px-5 py-2.5 border-b border-teal-200/10 overflow-x-auto">
-        <button
-          type="button"
-          onClick={() => setEraFilter('all')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap ${
-            eraFilter === 'all'
-              ? 'bg-teal-500 text-slate-950 font-semibold'
-              : 'bg-[#0e2634] text-slate-300 hover:text-white'
-          }`}
-        >
+      <div className="flex items-center gap-1.5 px-4 py-2 border-b border-cyan-200/12 overflow-x-auto">
+        <UiTab type="button" selected={eraFilter === 'all'} onClick={() => setEraFilter('all')}>
           All Discovered ({visibleResources.length})
-        </button>
+        </UiTab>
         {([1, 2, 3, 4, 5, 6] as EraId[])
           .filter((e) => e <= snapshot.era || snapshot.mode === 'sandbox')
           .map((e) => (
-            <button
+            <UiTab
               key={e}
               type="button"
+              selected={eraFilter === e}
               onClick={() => setEraFilter(e)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap ${
-                eraFilter === e
-                  ? 'bg-teal-500 text-slate-950 font-semibold'
-                  : 'bg-[#0e2634] text-slate-300 hover:text-white'
-              }`}
             >
               Era {ERA_INFO[e].roman}
-            </button>
+            </UiTab>
           ))}
       </div>
 
@@ -280,6 +281,6 @@ export const EcosystemWebPanel: React.FC<EcosystemWebPanelProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </UiNineSlicePanel>
   );
 };

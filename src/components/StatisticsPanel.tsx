@@ -1,7 +1,8 @@
 import React from 'react';
 import { SimulationSnapshot } from '../types/game';
 import { ACHIEVEMENTS } from '../data/achievements';
-import { CheckCircle2, Lock, X } from 'lucide-react';
+import { BarChart3, CheckCircle2, Lock, X } from 'lucide-react';
+import { UiIcon, UiNineSlicePanel } from './UiKit';
 
 interface StatisticsPanelProps {
   snapshot: SimulationSnapshot;
@@ -27,19 +28,31 @@ export const StatisticsPanel: React.FC<StatisticsPanelProps> = ({ snapshot, onCl
       .join(' ');
 
   return (
-    <div className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[920px] max-w-[96vw] flex flex-col rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl overflow-hidden">
-      <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-teal-200/12">
-        <div>
-          <h2 className="font-display text-lg font-semibold text-slate-50">Statistics &amp; Achievements</h2>
-          <p className="text-xs text-slate-400">
-            Universe #{snapshot.prestige.universeNumber} · {unlockedAch.size} / {ACHIEVEMENTS.length} Achievements Earned
-          </p>
+    <UiNineSlicePanel
+      chrome="dialog"
+      borderScale={0.9}
+      fallbackClassName="rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl"
+      className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[920px] max-w-[96vw] flex flex-col overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-cyan-200/15">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <UiIcon
+            id="stats"
+            size={26}
+            fallback={<BarChart3 className="w-5 h-5 text-teal-300" />}
+          />
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold text-slate-50">Statistics &amp; Achievements</h2>
+            <p className="text-xs text-slate-300">
+              Universe #{snapshot.prestige.universeNumber} · {unlockedAch.size} / {ACHIEVEMENTS.length} Achievements Earned
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close statistics"
-          className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#112d3d] cursor-pointer"
+          className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#112d3d]/80 cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -134,7 +147,7 @@ export const StatisticsPanel: React.FC<StatisticsPanelProps> = ({ snapshot, onCl
           </div>
         </section>
       </div>
-    </div>
+    </UiNineSlicePanel>
   );
 };
 

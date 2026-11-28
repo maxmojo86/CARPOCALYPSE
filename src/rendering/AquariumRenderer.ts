@@ -12,6 +12,7 @@ import {
   WorldResourceNode,
 } from '../types/game';
 import { aquariumAtlasManager } from './AquariumAtlasManager';
+import { viewportUiAtlasManager } from './ViewportUiAtlasManager';
 import { drawCarp } from './CarpRenderer';
 import { ParticleSystem } from './ParticleSystem';
 
@@ -84,8 +85,9 @@ export class AquariumRenderer {
       });
     }
 
-    // Begin decoding core environment, substrate, early resource, and early equipment atlases once
+    // Begin decoding core environment, substrate, early resource, equipment, and viewport-UI atlases once
     aquariumAtlasManager.preloadCoreSheets();
+    viewportUiAtlasManager.preloadCoreUiSheets();
   }
 
   public resetCamera(canvasW: number, canvasH: number, bounds: TankBounds = DEFAULT_TANK_BOUNDS): void {
@@ -261,10 +263,16 @@ export class AquariumRenderer {
 
     ctx.restore(); // end interior clip
 
-    // 15. GLASS AQUARIUM ENCLOSURE & TIER BEZEL
-    this.drawGlassEnclosure(ctx, engine, tier, bounds);
+    // 15. GLASS AQUARIUM ENCLOSURE & TIER BEZEL (world-space tank rim + procedural fallback)
+    const activeFrame = viewportUiAtlasManager.resolveFrameSprite(tier.id);
+    this.drawGlassEnclosure(ctx, engine, tier, bounds, Boolean(activeFrame));
 
     ctx.restore();
+
+    // 16. STATIONARY VIEWPORT FRAME TRIM (screen-space, independent of pan/zoom, non-interactive)
+    if (activeFrame) {
+      this.drawStationaryViewportFrame(ctx, canvasW, canvasH, activeFrame.image, activeFrame.entry);
+    }
   }
 
   private drawTierExternalStand(
@@ -351,6 +359,41 @@ export class AquariumRenderer {
 
     ctx.fillStyle = grad;
     ctx.fillRect(0, bounds.waterTop, bounds.width, bounds.height - bounds.waterTop);
+
+    // Illustrated interior-cropped backdrop from viewport_backdrops.png behind live fish & equipment.
+    // Uses `interiorRect` so painted backdrop borders never double-frame with the stationary tier frame.
+    const backdropSprite = viewportUiAtlasManager.resolveBackdropForTier(tier.id);
+    if (backdropSprite) {
+      const src = backdropSprite.entry.interiorRect;
+      const destX = 18;
+      const destY = Math.max(14, bounds.waterTop - 16);
+      const destW = bounds.width - 36;
+      const destH = bounds.height - destY - 12;
+      // Cover-fit interior backdrop cleanly without distortion
+      const srcAspect = src.w / src.h;
+      const dstAspect = destW / Math.max(1, destH);
+      let sx = src.x;
+      let sy = src.y;
+      let sw = src.w;
+      let sh = src.h;
+      if (dstAspect > srcAspect) {
+        const nextH = src.w / dstAspect;
+        sy = src.y + (src.h - nextH) * 0.5;
+        sh = nextH;
+      } else {
+        const nextW = src.h * dstAspect;
+        sx = src.x + (src.w - nextW) * 0.5;
+        sw = nextW;
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.drawImage(backdropSprite.image, sx, sy, sw, sh, destX, destY, destW, destH);
+      // Subtle dynamic water-chemistry color glaze so algae/sediment/cosmic shifts stay legible
+      ctx.globalAlpha = 0.28 + algae * 0.14 + sediment * 0.16;
+      ctx.fillStyle = grad;
+      ctx.fillRect(destX, destY, destW, destH);
+      ctx.restore();
+    }
 
     // Stars & nebula inside glass for cosmic eras OR cosmic aquarium tiers (9-12)
     if (cosmic > 0.05) {
@@ -1823,7 +1866,8 @@ export class AquariumRenderer {
     ctx: CanvasRenderingContext2D,
     engine: SimulationEngine,
     tier: AquariumTierDefinition,
-    bounds: TankBounds
+    bounds: TankBounds,
+    hasViewportFrameOverlay = false
   ): void {
     const goldenTrim = engine.prestige.activeBonuses.includes('golden_glass');
     const rimColor = goldenTrim
@@ -1852,49 +1896,169 @@ export class AquariumRenderer {
 
     // Inner glass silicone corner lines
     ctx.strokeStyle = highlightColor;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = hasViewportFrameOverlay ? 2 : 3;
     ctx.beginPath();
     ctx.roundRect(22, 18, bounds.width - 44, bounds.height - 32, 12);
     ctx.stroke();
 
-    // Outer aquarium bezel frame (stays 100% responsive across all 12 world dimensions)
+    // Outer aquarium bezel frame (subtler when stationary viewport frame overlay is active; full procedural fallback otherwise)
     ctx.strokeStyle = rimColor;
-    ctx.lineWidth = 10;
+    ctx.lineWidth = hasViewportFrameOverlay ? 5 : 10;
+    ctx.globalAlpha = hasViewportFrameOverlay ? 0.65 : 1;
     ctx.beginPath();
     ctx.roundRect(18, 14, bounds.width - 36, bounds.height - 24, 14);
     ctx.stroke();
+    ctx.globalAlpha = 1;
 
-    // Transparent glass corner bracket highlights from E01_Aquarium_Environment.png
-    const cornerSprite = aquariumAtlasManager.resolveEnvSprite(
-      'transparent_glass_corner_and_frame_segment'
-    );
-    if (cornerSprite) {
-      const { x, y, w, h } = cornerSprite.entry.rect;
-      const cw = Math.min(96, bounds.width * 0.09);
-      const ch = cw * (h / w);
-      const corners: Array<{ cx: number; cy: number; sx: number; sy: number }> = [
-        { cx: 14, cy: 10, sx: 1, sy: 1 },
-        { cx: bounds.width - 14, cy: 10, sx: -1, sy: 1 },
-        { cx: 14, cy: bounds.height - 10, sx: 1, sy: -1 },
-        { cx: bounds.width - 14, cy: bounds.height - 10, sx: -1, sy: -1 },
-      ];
-      ctx.save();
-      ctx.globalAlpha = 0.62;
-      for (const c of corners) {
+    if (!hasViewportFrameOverlay) {
+      // Transparent glass corner bracket highlights from E01_Aquarium_Environment.png
+      const cornerSprite = aquariumAtlasManager.resolveEnvSprite(
+        'transparent_glass_corner_and_frame_segment'
+      );
+      if (cornerSprite) {
+        const { x, y, w, h } = cornerSprite.entry.rect;
+        const cw = Math.min(96, bounds.width * 0.09);
+        const ch = cw * (h / w);
+        const corners: Array<{ cx: number; cy: number; sx: number; sy: number }> = [
+          { cx: 14, cy: 10, sx: 1, sy: 1 },
+          { cx: bounds.width - 14, cy: 10, sx: -1, sy: 1 },
+          { cx: 14, cy: bounds.height - 10, sx: 1, sy: -1 },
+          { cx: bounds.width - 14, cy: bounds.height - 10, sx: -1, sy: -1 },
+        ];
         ctx.save();
-        ctx.translate(c.cx, c.cy);
-        ctx.scale(c.sx, c.sy);
-        ctx.drawImage(cornerSprite.image, x, y, w, h, 0, 0, cw, ch);
+        ctx.globalAlpha = 0.62;
+        for (const c of corners) {
+          ctx.save();
+          ctx.translate(c.cx, c.cy);
+          ctx.scale(c.sx, c.sy);
+          ctx.drawImage(cornerSprite.image, x, y, w, h, 0, 0, cw, ch);
+          ctx.restore();
+        }
         ctx.restore();
       }
-      ctx.restore();
-    }
 
-    // Top hood light bar
-    ctx.fillStyle = '#0f2330';
-    ctx.fillRect(bounds.width * 0.24, 4, bounds.width * 0.52, 14);
-    ctx.fillStyle = hexToRgba(engine.lighting.colorTint, 0.65);
-    ctx.fillRect(bounds.width * 0.28, 15, bounds.width * 0.44, 3);
+      // Top hood light bar fallback
+      ctx.fillStyle = '#0f2330';
+      ctx.fillRect(bounds.width * 0.24, 4, bounds.width * 0.52, 14);
+      ctx.fillStyle = hexToRgba(engine.lighting.colorTint, 0.65);
+      ctx.fillRect(bounds.width * 0.28, 15, bounds.width * 0.44, 3);
+    }
+    ctx.restore();
+  }
+
+  /**
+   * Computes stationary screen-space layout for the active tier's transparent viewport frame.
+   * Aligns the frame's transparent opening directly over the playable aquarium view
+   * between the TopHud and BottomToolbar while preserving crisp corner & edge trim at all sizes.
+   */
+  public computeViewportFrameLayout(
+    canvasW: number,
+    canvasH: number,
+    entry: {
+      rect: { x: number; y: number; w: number; h: number };
+      opening: { left: number; top: number; right: number; bottom: number };
+    }
+  ): {
+    vx: number;
+    vy: number;
+    vw: number;
+    vh: number;
+    dL: number;
+    dT: number;
+    dR: number;
+    dB: number;
+    openingRect: { x: number; y: number; w: number; h: number };
+  } {
+    const narrow = canvasW < 640;
+    const vx = 0;
+    const vy = narrow ? 46 : 48;
+    const bottomSafe = narrow ? 58 : 60;
+    const vw = Math.max(120, canvasW);
+    const vh = Math.max(120, canvasH - vy - bottomSafe);
+
+    const { rect, opening } = entry;
+    const sL = Math.max(8, Math.round(rect.w * opening.left));
+    const sR = Math.max(8, Math.round(rect.w * opening.right));
+    const sT = Math.max(8, Math.round(rect.h * opening.top));
+    const sB = Math.max(8, Math.round(rect.h * opening.bottom));
+
+    // Keep trim bold and crisp while guaranteeing the transparent opening stays wide open
+    const maxTopTrim = Math.min(narrow ? 40 : 68, vh * 0.125);
+    const maxBotTrim = Math.min(narrow ? 26 : 44, vh * 0.085);
+    const maxSideTrim = Math.min(narrow ? 20 : 48, vw * 0.065);
+
+    const trimScale = Math.min(maxTopTrim / sT, 0.62);
+    const dT = Math.max(20, Math.min(maxTopTrim, Math.round(sT * trimScale)));
+    const dB = Math.max(14, Math.min(maxBotTrim, Math.round(sB * trimScale)));
+    const dL = Math.max(12, Math.min(maxSideTrim, Math.round(sL * trimScale)));
+    const dR = Math.max(12, Math.min(maxSideTrim, Math.round(sR * trimScale)));
+
+    return {
+      vx,
+      vy,
+      vw,
+      vh,
+      dL,
+      dT,
+      dR,
+      dB,
+      openingRect: {
+        x: vx + dL,
+        y: vy + dT,
+        w: Math.max(40, vw - dL - dR),
+        h: Math.max(40, vh - dT - dB),
+      },
+    };
+  }
+
+  private drawStationaryViewportFrame(
+    ctx: CanvasRenderingContext2D,
+    canvasW: number,
+    canvasH: number,
+    image: CanvasImageSource,
+    entry: {
+      rect: { x: number; y: number; w: number; h: number };
+      opening: { left: number; top: number; right: number; bottom: number };
+    }
+  ): void {
+    const { rect, opening } = entry;
+    const sL = Math.max(8, Math.round(rect.w * opening.left));
+    const sR = Math.max(8, Math.round(rect.w * opening.right));
+    const sT = Math.max(8, Math.round(rect.h * opening.top));
+    const sB = Math.max(8, Math.round(rect.h * opening.bottom));
+    const sMidW = Math.max(1, rect.w - sL - sR);
+    const sMidH = Math.max(1, rect.h - sT - sB);
+
+    const { vx, vy, vw, vh, dL, dT, dR, dB } = this.computeViewportFrameLayout(
+      canvasW,
+      canvasH,
+      entry
+    );
+    const dMidW = Math.max(1, vw - dL - dR);
+    const dMidH = Math.max(1, vh - dT - dB);
+
+    const sx0 = rect.x;
+    const sx1 = rect.x + sL;
+    const sx2 = rect.x + rect.w - sR;
+    const sy0 = rect.y;
+    const sy1 = rect.y + sT;
+    const sy2 = rect.y + rect.h - sB;
+
+    ctx.save();
+    // Draw the 8 outer trim slices around the completely transparent center opening.
+    // Top-left, Top, Top-right
+    ctx.drawImage(image, sx0, sy0, sL, sT, vx, vy, dL, dT);
+    ctx.drawImage(image, sx1, sy0, sMidW, sT, vx + dL, vy, dMidW, dT);
+    ctx.drawImage(image, sx2, sy0, sR, sT, vx + dL + dMidW, vy, dR, dT);
+
+    // Left and Right pillars (center opening intentionally skipped -> 100% transparent!)
+    ctx.drawImage(image, sx0, sy1, sL, sMidH, vx, vy + dT, dL, dMidH);
+    ctx.drawImage(image, sx2, sy1, sR, sMidH, vx + dL + dMidW, vy + dT, dR, dMidH);
+
+    // Bottom-left, Bottom, Bottom-right
+    ctx.drawImage(image, sx0, sy2, sL, sB, vx, vy + dT + dMidH, dL, dB);
+    ctx.drawImage(image, sx1, sy2, sMidW, sB, vx + dL, vy + dT + dMidH, dMidW, dB);
+    ctx.drawImage(image, sx2, sy2, sR, sB, vx + dL + dMidW, vy + dT + dMidH, dR, dB);
     ctx.restore();
   }
 }

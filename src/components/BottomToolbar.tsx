@@ -1,17 +1,19 @@
 import React from 'react';
+import { HudIconId } from '../data/viewportUiManifest';
 import {
   Waves,
-  PlusCircle,
+  Fish,
   FlaskConical,
   BookOpen,
   Network,
   Bell,
   BarChart3,
   Settings,
+  Store,
   Sparkles,
   Wrench,
-  Store,
 } from 'lucide-react';
+import { UiButton, UiIcon, UiIconSocket, UiNineSlicePanel } from './UiKit';
 
 export type ActivePanel =
   | 'aquarium'
@@ -37,20 +39,24 @@ interface BottomToolbarProps {
   onToggleSandbox: () => void;
 }
 
-const ITEMS: Array<{
+interface NavItem {
   id: ActivePanel;
   label: string;
-  icon: React.FC<{ className?: string }>;
-}> = [
-  { id: 'aquarium', label: 'Aquarium', icon: Waves },
-  { id: 'introduce', label: 'Introduce', icon: PlusCircle },
-  { id: 'store', label: 'Store', icon: Store },
-  { id: 'lab', label: 'Lab', icon: FlaskConical },
-  { id: 'carpedia', label: 'Carpedia', icon: BookOpen },
-  { id: 'ecosystem', label: 'Ecosystem', icon: Network },
-  { id: 'events', label: 'Events', icon: Bell },
-  { id: 'stats', label: 'Statistics', icon: BarChart3 },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  shortLabel: string;
+  iconId: HudIconId;
+  fallback: React.ComponentType<{ className?: string }>;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { id: 'aquarium', label: 'Aquarium', shortLabel: 'Tank', iconId: 'aquarium', fallback: Waves },
+  { id: 'introduce', label: 'Introduce', shortLabel: 'Carp', iconId: 'introduce', fallback: Fish },
+  { id: 'store', label: 'Store', shortLabel: 'Store', iconId: 'store', fallback: Store },
+  { id: 'lab', label: 'Evolution Lab', shortLabel: 'Lab', iconId: 'lab', fallback: FlaskConical },
+  { id: 'carpedia', label: 'Carpedia', shortLabel: 'Guide', iconId: 'carpedia', fallback: BookOpen },
+  { id: 'ecosystem', label: 'Ecosystem', shortLabel: 'Web', iconId: 'ecosystem', fallback: Network },
+  { id: 'events', label: 'Events', shortLabel: 'Events', iconId: 'events', fallback: Bell },
+  { id: 'stats', label: 'Statistics', shortLabel: 'Stats', iconId: 'stats', fallback: BarChart3 },
+  { id: 'settings', label: 'Settings', shortLabel: 'Opts', iconId: 'settings', fallback: Settings },
 ];
 
 export const BottomToolbar: React.FC<BottomToolbarProps> = ({
@@ -58,7 +64,7 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
   onSelectPanel,
   availableResearchCount,
   activeEventsCount,
-  storeAttention,
+  storeAttention = false,
   canResetUniverse,
   onOpenPrestige,
   showSandboxButton,
@@ -67,75 +73,100 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
 }) => {
   return (
     <nav
-      aria-label="Aquarium management navigation"
-      className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[96vw] flex items-center gap-1 p-1.5 rounded-2xl bg-[#071822]/92 backdrop-blur-md border border-teal-200/20 shadow-xl overflow-x-auto"
+      aria-label="Primary aquarium navigation"
+      className="fixed bottom-0 inset-x-0 z-20 pointer-events-none px-1.5 sm:px-3 pb-1"
     >
-      {ITEMS.map((item) => {
-        const Icon = item.icon;
-        const active = activePanel === item.id;
-        const badgeCount =
-          item.id === 'lab'
-            ? availableResearchCount
-            : item.id === 'events'
-            ? activeEventsCount
-            : 0;
+      <UiNineSlicePanel
+        chrome="bottom_toolbar"
+        borderScale={0.78}
+        fallbackClassName="rounded-2xl bg-[#071822]/92 backdrop-blur-md border border-teal-200/20 shadow-2xl"
+        className="pointer-events-auto max-w-[1260px] mx-auto px-1.5 sm:px-2.5 py-0.5 flex items-center justify-start sm:justify-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar"
+      >
+        {NAV_ITEMS.map((item) => {
+          const FallbackIcon = item.fallback;
+          const active = activePanel === item.id;
+          const badgeCount =
+            item.id === 'lab'
+              ? availableResearchCount
+              : item.id === 'events'
+              ? activeEventsCount
+              : 0;
+          const showDot = item.id === 'store' && storeAttention;
 
-        return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onSelectPanel(active && item.id !== 'aquarium' ? 'aquarium' : item.id)}
-            className={`relative flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] ${
-              active
-                ? 'bg-teal-500 text-slate-950 font-semibold'
-                : item.id === 'store'
-                ? 'text-emerald-200 hover:bg-[#112d3d] hover:text-white'
-                : 'text-slate-200 hover:bg-[#112d3d] hover:text-white'
-            }`}
-          >
-            <Icon className="w-4 h-4 shrink-0" />
-            <span className="hidden md:inline">{item.label}</span>
-            {badgeCount > 0 && (
-              <span
-                className={`font-mono-num text-[11px] font-bold ${
-                  active ? 'text-slate-900' : 'text-amber-300'
-                }`}
-              >
-                ({badgeCount})
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onSelectPanel(active && item.id !== 'aquarium' ? 'aquarium' : item.id)}
+              aria-pressed={active}
+              aria-label={item.label}
+              className={`relative flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 min-w-[56px] sm:min-w-[82px] min-h-[44px] sm:min-h-[42px] px-2 sm:px-2.5 py-1 rounded-xl text-[10px] sm:text-xs font-semibold transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+                active
+                  ? 'bg-cyan-500/25 text-amber-100 ring-1 ring-cyan-300/60 shadow-[0_0_12px_rgba(34,211,238,0.28)]'
+                  : 'text-slate-200 hover:text-white hover:bg-cyan-500/12'
+              }`}
+            >
+              <UiIconSocket size={30} active={active}>
+                <UiIcon
+                  id={item.iconId}
+                  size={20}
+                  fallback={<FallbackIcon className="w-4 h-4 shrink-0" />}
+                />
+              </UiIconSocket>
+              <span className="hidden md:inline whitespace-nowrap drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                {item.label}
               </span>
-            )}
-            {item.id === 'store' && storeAttention && !active && (
-              <span className="font-mono-num text-[11px] font-bold text-amber-300">(!)</span>
-            )}
-          </button>
-        );
-      })}
+              <span className="md:hidden whitespace-nowrap leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                {item.shortLabel}
+              </span>
+              {badgeCount > 0 && (
+                <span
+                  aria-label={`${badgeCount} notifications`}
+                  className={`absolute top-0.5 right-1 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-bold font-mono-num flex items-center justify-center shadow ${
+                    item.id === 'lab'
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'bg-rose-500 text-white'
+                  }`}
+                >
+                  {badgeCount}
+                </span>
+              )}
+              {showDot && (
+                <span
+                  aria-label="Store attention needed"
+                  className="absolute top-1 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950"
+                />
+              )}
+            </button>
+          );
+        })}
 
-      {showSandboxButton && (
-        <button
-          type="button"
-          onClick={onToggleSandbox}
-          className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] ${
-            sandboxOpen
-              ? 'bg-amber-400 text-slate-950 font-semibold'
-              : 'text-amber-300 hover:bg-[#112d3d]'
-          }`}
-        >
-          <Wrench className="w-4 h-4" />
-          <span className="hidden sm:inline">Tools</span>
-        </button>
-      )}
+        {canResetUniverse && (
+          <UiButton
+            type="button"
+            variant="accent"
+            onClick={onOpenPrestige}
+            className="min-h-[40px] text-xs whitespace-nowrap shrink-0 ml-1"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span>Reset Universe</span>
+          </UiButton>
+        )}
 
-      {canResetUniverse && (
-        <button
-          type="button"
-          onClick={onOpenPrestige}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>New Universe</span>
-        </button>
-      )}
+        {showSandboxButton && (
+          <UiButton
+            type="button"
+            variant="compact"
+            active={sandboxOpen}
+            onClick={onToggleSandbox}
+            aria-label="Toggle sandbox debug tools"
+            className="min-h-[40px] text-xs whitespace-nowrap shrink-0 ml-1"
+          >
+            <Wrench className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Sandbox</span>
+          </UiButton>
+        )}
+      </UiNineSlicePanel>
     </nav>
   );
 };

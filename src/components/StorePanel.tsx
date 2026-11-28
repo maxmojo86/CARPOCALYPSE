@@ -40,6 +40,14 @@ import { RESOURCES } from '../data/resources';
 import { INSPECTION_AUTHORITIES } from '../data/inspections';
 import { AquariumTierThumbnail, ItemThumbnail } from './ItemThumbnail';
 import { ShopkeeperBanner } from './ShopkeeperBanner';
+import {
+  UiButton,
+  UiIcon,
+  UiMeter,
+  UiNineSlicePanel,
+  UiPriceCapsule,
+  UiTab,
+} from './UiKit';
 
 type StoreSubTab = 'shop' | 'inventory' | 'marketplace' | 'automation' | 'inspections';
 type ShopFilter = 'all' | 'affordable' | 'unlocked' | 'owned';
@@ -222,28 +230,41 @@ export const StorePanel: React.FC<StorePanelProps> = ({
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2 sm:p-4">
-      <div className="w-full max-w-6xl h-[90vh] max-h-[820px] flex flex-col rounded-2xl bg-slate-950/95 border border-cyan-400/25 shadow-2xl overflow-hidden">
+      <UiNineSlicePanel
+        chrome="dialog"
+        borderScale={0.92}
+        fallbackClassName="rounded-2xl bg-slate-950/95 border border-cyan-400/25 shadow-2xl"
+        className="w-full max-w-6xl h-[90vh] max-h-[820px] flex flex-col overflow-hidden"
+      >
         {/* Top Store Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-800/90 bg-slate-900/80">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-cyan-200/15 bg-slate-950/35">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Store className="w-5 h-5 text-emerald-400 shrink-0" />
-            <h2 className="text-base sm:text-lg font-bold text-slate-100 truncate">
+            <UiIcon
+              id="store"
+              size={26}
+              fallback={<Store className="w-5 h-5 text-emerald-400 shrink-0" />}
+            />
+            <h2 className="text-base sm:text-lg font-bold text-slate-50 truncate">
               Aquarium Store &amp; Management
             </h2>
-            <span className="hidden md:inline text-xs text-slate-400">
+            <span className="hidden md:inline text-xs text-slate-300">
               Tier {snapshot.aquariumTier}: {currentTierDef.name}
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs sm:text-sm font-mono-num">
-            <div className="flex items-center gap-1.5 text-amber-300 font-semibold">
-              <Coins className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center gap-3 text-xs sm:text-sm font-mono-num">
+            <UiPriceCapsule>
+              <UiIcon
+                id="carp_coin"
+                size={16}
+                fallback={<Coins className="w-4 h-4 text-amber-400" />}
+              />
               <span>{formatCC(snapshot.carpCoins)} CC</span>
-              <span className={`text-xs ${snapshot.ccIncomePerSec >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+              <span className={`text-xs ${snapshot.ccIncomePerSec >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                 ({snapshot.ccIncomePerSec >= 0 ? '+' : ''}
                 {snapshot.ccIncomePerSec.toFixed(1)}/s)
               </span>
-            </div>
+            </UiPriceCapsule>
             <div className="hidden sm:flex items-center gap-1.5 text-cyan-200">
               <Zap className={`w-4 h-4 ${snapshot.energyConsumed > snapshot.energyProduced ? 'text-rose-400' : 'text-cyan-400'}`} />
               <span>
@@ -251,8 +272,9 @@ export const StorePanel: React.FC<StorePanelProps> = ({
               </span>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               aria-label="Close Store"
             >
               <X className="w-5 h-5" />
@@ -261,32 +283,34 @@ export const StorePanel: React.FC<StorePanelProps> = ({
         </div>
 
         {/* Shopkeeper Banner + Sub-navigation */}
-        <div className="px-4 pt-3 pb-2 space-y-2.5 border-b border-slate-800/80 bg-slate-950/60">
+        <div className="px-4 pt-2.5 pb-2 space-y-2 border-b border-cyan-200/12 bg-slate-950/30">
           <ShopkeeperBanner snapshot={snapshot} />
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
-                  ['shop', 'Store Catalog', ShoppingBag],
-                  ['inventory', `Equipment & Lighting (${snapshot.installedEquipment.length})`, Wrench],
-                  ['marketplace', 'Carp Marketplace', Coins],
-                  ['automation', 'Automation Rules', Cpu],
-                  ['inspections', 'Aquarium Inspection', Shield],
+                  ['shop', 'Store Catalog', ShoppingBag, 'store'],
+                  ['inventory', `Equipment & Lighting (${snapshot.installedEquipment.length})`, Wrench, null],
+                  ['marketplace', 'Carp Marketplace', Coins, 'carp_coin'],
+                  ['automation', 'Automation Rules', Cpu, null],
+                  ['inspections', 'Aquarium Inspection', Shield, 'inspection'],
                 ] as const
-              ).map(([id, label, Icon]) => (
-                <button
+              ).map(([id, label, Icon, uiIconId]) => (
+                <UiTab
                   key={id}
+                  type="button"
+                  selected={subTab === id}
                   onClick={() => setSubTab(id)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    subTab === id
-                      ? 'bg-cyan-500/20 text-cyan-100 border border-cyan-400/40'
-                      : 'text-slate-300 hover:bg-slate-800/80 border border-transparent'
-                  }`}
+                  className="text-xs sm:text-sm"
                 >
-                  <Icon className="w-4 h-4" />
+                  {uiIconId ? (
+                    <UiIcon id={uiIconId} size={16} fallback={<Icon className="w-4 h-4" />} />
+                  ) : (
+                    <Icon className="w-4 h-4" />
+                  )}
                   <span>{label}</span>
-                </button>
+                </UiTab>
               ))}
             </div>
 
@@ -391,36 +415,42 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                         const canUpgrade = !owned && isNext && milestoneMet && affordable;
 
                         return (
-                          <div
+                          <UiNineSlicePanel
                             key={t.id}
-                            className={`rounded-xl p-3.5 border flex flex-col justify-between gap-3 ${
+                            chrome="store_card"
+                            borderScale={0.68}
+                            fallbackClassName={`rounded-xl border ${
                               t.tier === snapshot.aquariumTier
                                 ? 'bg-cyan-950/35 border-cyan-400/45'
                                 : 'bg-slate-900/75 border-slate-800'
+                            }`}
+                            className={`p-2.5 flex flex-col justify-between gap-3 ${
+                              t.tier === snapshot.aquariumTier ? 'ring-2 ring-cyan-300/60 rounded-xl' : ''
                             }`}
                           >
                             <div className="flex gap-3">
                               <AquariumTierThumbnail tier={t} size={64} />
                               <div className="min-w-0 flex-1">
-                                <div className="flex items-baseline justify-between gap-2">
-                                  <h4 className="text-sm font-semibold text-slate-100 truncate">
+                                <div className="flex items-center justify-between gap-2">
+                                  <h4 className="text-sm font-semibold text-slate-50 truncate">
                                     Tier {t.tier}: {t.name}
                                   </h4>
-                                  <span className="text-xs font-mono-num font-bold text-amber-300 whitespace-nowrap">
-                                    {t.priceCC === 0 ? 'Free' : `${formatCC(t.priceCC)} CC`}
-                                  </span>
+                                  <UiPriceCapsule className="shrink-0">
+                                    <UiIcon id="carp_coin" size={13} />
+                                    <span>{t.priceCC === 0 ? 'Free' : `${formatCC(t.priceCC)} CC`}</span>
+                                  </UiPriceCapsule>
                                 </div>
-                                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{t.description}</p>
+                                <p className="text-xs text-slate-300 mt-1 leading-relaxed">{t.description}</p>
                               </div>
                             </div>
 
-                            <div className="text-xs text-slate-300 font-mono-num space-y-1 border-t border-slate-800/90 pt-2">
+                            <div className="text-xs text-slate-200 font-mono-num space-y-1 border-t border-cyan-200/15 pt-2">
                               <div className="flex flex-wrap gap-x-2.5 gap-y-0.5">
                                 <span>Max Pop: <strong className="text-cyan-200">{t.maxPopulation.toLocaleString()}</strong></span>
                                 <span>· Biomass: <strong className="text-cyan-200">{t.maxBiomass.toLocaleString()}</strong></span>
                                 <span>· Volume: <strong className="text-cyan-200">{formatLiters(t.waterVolumeLiters)}</strong></span>
                               </div>
-                              <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-slate-400">
+                              <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-slate-300">
                                 <span>Slots: {t.equipmentSlots} gear / {t.decorationSlots} decor</span>
                                 <span>· Resource Cap: {t.resourceCapacityMultiplier}x</span>
                                 {t.maintenancePerDayCC > 0 && (
@@ -428,7 +458,7 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                                 )}
                               </div>
                               {reqSpec && !owned && (
-                                <div className={milestoneMet ? 'text-emerald-400' : 'text-amber-300'}>
+                                <div className={milestoneMet ? 'text-emerald-300' : 'text-amber-300'}>
                                   {milestoneMet ? 'Milestone met: ' : 'Requires species: '}
                                   {reqSpec.name}
                                 </div>
@@ -436,7 +466,7 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                             </div>
 
                             <div className="flex items-center justify-between gap-2 pt-1">
-                              <span className="text-xs text-slate-400">
+                              <span className="text-xs text-slate-300">
                                 {t.tier === snapshot.aquariumTier
                                   ? 'Currently Installed'
                                   : owned
@@ -451,29 +481,27 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                               </span>
 
                               {!owned ? (
-                                <button
+                                <UiButton
+                                  type="button"
+                                  variant="accent"
                                   disabled={!canUpgrade}
                                   onClick={() => {
                                     const res = engine.upgradeAquariumTier(t.tier);
                                     if (res.ok) notify(`Expanded to ${t.name}!`, 'ok');
                                     else notify(res.reason ?? 'Cannot upgrade.', 'err');
                                   }}
-                                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                                    canUpgrade
-                                      ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer'
-                                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                                  }`}
+                                  className="text-xs whitespace-nowrap"
                                 >
                                   Upgrade Tank
-                                </button>
+                                </UiButton>
                               ) : (
-                                <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400">
+                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
                                   <CheckCircle2 className="w-4 h-4" />
                                   Owned
                                 </span>
                               )}
                             </div>
-                          </div>
+                          </UiNineSlicePanel>
                         );
                       })}
                     </div>
@@ -497,37 +525,41 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                       const isActiveSub = item.isSubstrate && snapshot.activeSubstrateId === item.id;
 
                       return (
-                        <div
+                        <UiNineSlicePanel
                           key={item.id}
-                          className="rounded-xl p-3.5 bg-slate-900/80 border border-slate-800 hover:border-slate-700 flex flex-col justify-between gap-2.5"
+                          chrome="store_card"
+                          borderScale={0.68}
+                          fallbackClassName="rounded-xl bg-slate-900/80 border border-slate-800 hover:border-slate-700"
+                          className="p-2.5 flex flex-col justify-between gap-2.5"
                         >
                           <div className="flex gap-3">
                             <ItemThumbnail item={item} size={56} />
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-baseline justify-between gap-2">
-                                <h4 className="text-sm font-semibold text-slate-100 truncate">
+                              <div className="flex items-center justify-between gap-2">
+                                <h4 className="text-sm font-semibold text-slate-50 truncate">
                                   {item.name}
                                 </h4>
-                                <span className="text-xs font-mono-num font-bold text-amber-300 whitespace-nowrap">
-                                  {item.priceCC === 0 ? 'Free' : `${formatCC(item.priceCC)} CC`}
-                                </span>
+                                <UiPriceCapsule className="shrink-0">
+                                  <UiIcon id="carp_coin" size={13} />
+                                  <span>{item.priceCC === 0 ? 'Free' : `${formatCC(item.priceCC)} CC`}</span>
+                                </UiPriceCapsule>
                               </div>
-                              <p className="text-xs text-slate-400 mt-0.5 italic leading-relaxed">
+                              <p className="text-xs text-slate-300 mt-0.5 italic leading-relaxed">
                                 {item.description}
                               </p>
                             </div>
                           </div>
 
-                          <div className="text-xs space-y-1 border-t border-slate-800/80 pt-2">
+                          <div className="text-xs space-y-1 border-t border-cyan-200/15 pt-2">
                             <div className="text-emerald-300">
-                              <span className="text-slate-400">Effect: </span>
+                              <span className="text-slate-300/80">Effect: </span>
                               {item.benefitsText}
                             </div>
-                            <div className="text-amber-300/90">
-                              <span className="text-slate-400">Trade-off: </span>
+                            <div className="text-amber-200/95">
+                              <span className="text-slate-300/80">Trade-off: </span>
                               {item.disadvantagesText}
                             </div>
-                            <div className="text-slate-400 font-mono-num flex flex-wrap gap-x-2">
+                            <div className="text-slate-300 font-mono-num flex flex-wrap gap-x-2">
                               {item.energyDemand > 0 && <span>Power: {item.energyDemand}W</span>}
                               {(item.effects.energyGenerated ?? 0) > 0 && (
                                 <span className="text-cyan-300">Generates: +{item.effects.energyGenerated}W</span>
@@ -554,10 +586,10 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                           </div>
 
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <div className="text-xs text-slate-400 font-mono-num">
+                            <div className="text-xs text-slate-300 font-mono-num">
                               {item.isSubstrate ? (
                                 isActiveSub ? (
-                                  <span className="text-emerald-400">Active Substrate</span>
+                                  <span className="text-emerald-300 font-semibold">Active Substrate</span>
                                 ) : owned > 0 ? (
                                   <span>Owned</span>
                                 ) : (
@@ -572,67 +604,71 @@ export const StorePanel: React.FC<StorePanelProps> = ({
 
                             <div className="flex items-center gap-1.5">
                               {item.isSubstrate && owned > 0 && !isActiveSub && (
-                                <button
+                                <UiButton
+                                  type="button"
+                                  variant="compact"
                                   onClick={() => {
                                     engine.setActiveSubstrate(item.id);
                                     notify(`Applied ${item.name} substrate.`);
                                   }}
-                                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 cursor-pointer whitespace-nowrap"
+                                  className="text-xs whitespace-nowrap"
                                 >
                                   Equip
-                                </button>
+                                </UiButton>
                               )}
 
                               {!item.isSubstrate && owned > installed && (
                                 <>
-                                  <button
+                                  <UiButton
+                                    type="button"
+                                    variant="compact"
                                     onClick={() => {
                                       onStartPlacement(item.id);
                                       onClose();
                                     }}
                                     title="Click inside the aquarium to place manually"
-                                    className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-cyan-400/35 cursor-pointer whitespace-nowrap flex items-center gap-1"
+                                    className="text-xs whitespace-nowrap"
                                   >
                                     <MapPin className="w-3.5 h-3.5" />
                                     Place
-                                  </button>
-                                  <button
+                                  </UiButton>
+                                  <UiButton
+                                    type="button"
+                                    variant="compact"
                                     onClick={() => {
                                       const res = engine.installEquipment(item.id);
                                       if (res.ok) notify(`Installed ${item.name} into aquarium.`);
                                       else notify(res.reason ?? 'Could not install.', 'err');
                                     }}
-                                    className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 cursor-pointer whitespace-nowrap"
+                                    className="text-xs whitespace-nowrap"
                                   >
                                     Install
-                                  </button>
+                                  </UiButton>
                                 </>
                               )}
 
                               {(!item.isSubstrate || owned === 0) && (
-                                <button
+                                <UiButton
+                                  type="button"
+                                  variant="accent"
                                   disabled={!canBuy}
                                   onClick={() => {
                                     const res = engine.buyStoreItem(item.id);
                                     if (res.ok) notify(`Purchased ${item.name}!`);
                                     else notify(res.reason ?? 'Purchase failed.', 'err');
                                   }}
-                                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                                    canBuy
-                                      ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer'
-                                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                                  }`}
+                                  className="text-xs whitespace-nowrap"
                                 >
                                   {unlocked
                                     ? affordable
                                       ? 'Buy'
                                       : 'Need CC'
                                     : 'Locked'}
-                                </button>
+                                </UiButton>
                               )}
                             </div>
                           </div>
-                        </div>
+                        </UiNineSlicePanel>
                       );
                     })}
                   </div>
@@ -872,14 +908,18 @@ export const StorePanel: React.FC<StorePanelProps> = ({
                           </div>
 
                           {def.maintenanceCostCC > 0 && (
-                            <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                              <div
-                                className={`h-full transition-all ${
-                                  eq.condition > 55 ? 'bg-emerald-400' : eq.condition > 25 ? 'bg-amber-400' : 'bg-rose-400'
-                                }`}
-                                style={{ width: `${Math.max(2, eq.condition)}%` }}
-                              />
-                            </div>
+                            <UiMeter
+                              value={Math.max(2, eq.condition)}
+                              color={
+                                eq.condition > 55
+                                  ? '#34d399'
+                                  : eq.condition > 25
+                                  ? '#fbbf24'
+                                  : '#fb7185'
+                              }
+                              height={12}
+                              ariaLabel={`${def.name} condition`}
+                            />
                           )}
 
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -1439,7 +1479,7 @@ export const StorePanel: React.FC<StorePanelProps> = ({
             </div>
           )}
         </div>
-      </div>
+      </UiNineSlicePanel>
     </div>
   );
 };

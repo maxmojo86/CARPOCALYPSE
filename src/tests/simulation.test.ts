@@ -22,8 +22,20 @@ import {
   AquariumAtlasSheetKey,
   validateAquariumAtlasManifest,
 } from '../data/aquariumAtlasManifest';
+import {
+  ALL_VIEWPORT_UI_SPRITES,
+  HUD_CHROME_SPRITES,
+  HUD_ICON_SPRITES,
+  TIER_ID_TO_BACKDROP_ID,
+  VIEWPORT_BACKDROP_SPRITES,
+  VIEWPORT_FRAME_SPRITES,
+  VIEWPORT_UI_SHEETS,
+  ViewportUiSheetKey,
+  validateViewportUiManifest,
+} from '../data/viewportUiManifest';
 import { carpAtlasManager } from '../rendering/CarpAtlasManager';
 import { aquariumAtlasManager } from '../rendering/AquariumAtlasManager';
+import { viewportUiAtlasManager } from '../rendering/ViewportUiAtlasManager';
 import { AquariumRenderer } from '../rendering/AquariumRenderer';
 import { ParticleSystem } from '../rendering/ParticleSystem';
 import { drawCarp, resolveCarpRenderPath } from '../rendering/CarpRenderer';
@@ -784,6 +796,141 @@ function runSuite(): void {
   aquariumAtlasManager.clearOverridesForTest();
   assert(Object.keys(AQUARIUM_RESOURCE_SPRITES).length === 51 && Object.keys(AQUARIUM_TIER_SPRITES).length === 12, 'Resource and tier maps complete');
   console.log('✓ Aquarium sprite atlases (15 sheets / 148 sprites), distinct trophy mapping, renderer integration & fallback verified');
+
+  // 18. Viewport & UI Kit Atlas Manifest (6 sheets / 52 sprites), Stationary Tier Frames & Backdrops
+  const vpVal = validateViewportUiManifest();
+  assert(
+    vpVal.valid && vpVal.totalSprites === 52,
+    `Viewport & UI manifest valid with 52 sprites (got ${vpVal.totalSprites}, errors: ${vpVal.errors.join('; ')})`
+  );
+  assert(
+    vpVal.frameCount === 12 &&
+      vpVal.backdropCount === 4 &&
+      vpVal.chromeCount === 16 &&
+      vpVal.iconCount === 20 &&
+      ALL_VIEWPORT_UI_SPRITES.length === 52,
+    'Viewport & UI breakdown: 12 frames, 4 backdrops, 16 HUD chrome, 20 icons'
+  );
+
+  // Verify every AQUARIUM_TIERS ID maps cleanly to a transparent frame and interior-cropped backdrop
+  for (const tier of AQUARIUM_TIERS) {
+    const frameEntry = VIEWPORT_FRAME_SPRITES[tier.id];
+    assert(Boolean(frameEntry), `Frame exists for tier ${tier.id}`);
+    const bdId = TIER_ID_TO_BACKDROP_ID[tier.id];
+    const bdEntry = VIEWPORT_BACKDROP_SPRITES[bdId];
+    assert(Boolean(bdEntry), `Backdrop exists for tier ${tier.id}`);
+    if (bdEntry.hasPaintedBorder) {
+      assert(
+        bdEntry.interiorRect.w < bdEntry.rect.w && bdEntry.interiorRect.h < bdEntry.rect.h,
+        `Framed backdrop "${bdId}" crops to borderless interiorRect`
+      );
+    }
+  }
+  assert(
+    Object.keys(HUD_CHROME_SPRITES).length === 16 && Object.keys(HUD_ICON_SPRITES).length === 20,
+    'All 16 HUD chrome sprites and 20 HUD/toolbar icons registered'
+  );
+
+  // Verify graceful null fallback while unloaded, then load test overrides for all 6 sheets
+  viewportUiAtlasManager.resetForTests();
+  assert(
+    viewportUiAtlasManager.resolveFrameSprite('starter_tank') === null &&
+      viewportUiAtlasManager.resolveBackdropForTier('starter_tank') === null,
+    'Unloaded Viewport & UI sheets fall back cleanly to null'
+  );
+
+  const fakeVpImg = { width: 1774, height: 1122 } as unknown as CanvasImageSource;
+  for (const sheetKey of Object.keys(VIEWPORT_UI_SHEETS) as ViewportUiSheetKey[]) {
+    viewportUiAtlasManager.setTestImageOverride(sheetKey, fakeVpImg);
+  }
+
+  // Verify Starter, Aquaculture Pond, and Multiversal tiers resolve distinct frames & backdrops,
+  // stay stationary across camera pan & zoom, and update immediately on upgrade or save load!
+  const vpSim = new SimulationEngine(9090);
+  vpSim.startNewGame('classic', false);
+  vpSim.dismissTutorial();
+  vpSim.addCarpCoinsDebug(9e12);
+  vpSim.unlockEraDebug(6);
+
+  const vpRenderer = new AquariumRenderer();
+  const vpParticles = new ParticleSystem(32);
+
+  // Track transform stack depth when drawImage is called so we verify the stationary frame draws OUTSIDE camera transform!
+  let saveDepth = 0;
+  const frameDrawLog: Array<{ depth: number; sx: number; sy: number; dx: number; dy: number; dw: number; dh: number }> = [];
+  const trackedCtx = {
+    ...fullMockCtx,
+    save: () => {
+      saveDepth++;
+    },
+    restore: () => {
+      saveDepth--;
+    },
+    drawImage: (_img: unknown, sx: number, sy: number, _sw: number, _sh: number, dx: number, dy: number, dw: number, dh: number) => {
+      frameDrawLog.push({ depth: saveDepth, sx, sy, dx, dy, dw, dh });
+    },
+  } as unknown as CanvasRenderingContext2D;
+
+  const checkTierFrame = (expectedTierId: string, panX: number, panY: number, zoom: number) => {
+    assert(vpSim.getCurrentTier().id === expectedTierId, `Active tier is ${expectedTierId}`);
+    vpRenderer.camera.x = panX;
+    vpRenderer.camera.y = panY;
+    vpRenderer.camera.zoom = zoom;
+    vpRenderer.camera.targetZoom = zoom;
+    frameDrawLog.length = 0;
+    saveDepth = 0;
+    vpRenderer.render(trackedCtx, 1280, 720, vpSim, vpParticles, 1.5);
+    assert(saveDepth === 0, `Balanced ctx save/restore for ${expectedTierId}`);
+    // The final 8 drawImage calls are the stationary 8-slice viewport frame (at saveDepth === 1 inside drawStationaryViewportFrame)
+    const stationaryCalls = frameDrawLog.slice(-8);
+    const frameEntry = VIEWPORT_FRAME_SPRITES[expectedTierId];
+    assert(
+      stationaryCalls.length === 8 &&
+        stationaryCalls.every((c) => c.depth === 1) &&
+        stationaryCalls[0].sx === frameEntry.rect.x &&
+        stationaryCalls[0].sy === frameEntry.rect.y,
+      `Stationary frame for "${expectedTierId}" drawn in screen space (depth=1) independent of camera pan/zoom`
+    );
+    // Verify screenToWorld still matches camera transform exactly
+    const wCenter = vpRenderer.screenToWorld(640, 360, 1280, 720);
+    assert(
+      Math.abs(wCenter.x - vpRenderer.camera.x) < 0.01 && Math.abs(wCenter.y - vpRenderer.camera.y) < 0.01,
+      `screenToWorld preserved for ${expectedTierId}`
+    );
+    return stationaryCalls;
+  };
+
+  const starterCamA = checkTierFrame('starter_tank', 520, 340, 0.85);
+  const starterCamB = checkTierFrame('starter_tank', 780, 460, 1.45);
+  assert(
+    starterCamA[0].dx === starterCamB[0].dx &&
+      starterCamA[0].dy === starterCamB[0].dy &&
+      starterCamA[7].dw === starterCamB[7].dw &&
+      starterCamA[7].dh === starterCamB[7].dh,
+    'Viewport frame screen coordinates remain 100% stationary during camera pan and zoom'
+  );
+
+  // Upgrade to Tier 5 (Aquaculture Pond) and verify immediate frame & outdoor_reserve backdrop switch
+  for (let t = 2; t <= 5; t++) {
+    assert(vpSim.upgradeAquariumTier(t).ok, `Upgrade to tier ${t}`);
+  }
+  checkTierFrame('aquaculture_pond', 900, 500, 0.65);
+
+  // Upgrade to Tier 12 (Multiversal Aquarium), save, reload into a fresh engine, and verify frame immediately matches!
+  for (let t = 6; t <= 12; t++) {
+    assert(vpSim.upgradeAquariumTier(t).ok, `Upgrade to tier ${t}`);
+  }
+  checkTierFrame('multiversal_aquarium', 1400, 700, 0.45);
+
+  const savedTier12 = vpSim.serialize('slot1');
+  const reloadedSim = new SimulationEngine(9091);
+  assert(reloadedSim.loadFromSave(savedTier12, false), 'Reload Tier 12 save');
+  assert(reloadedSim.getCurrentTier().id === 'multiversal_aquarium', 'Reloaded save immediately resolves multiversal_aquarium frame');
+  const resolvedReloadFrame = viewportUiAtlasManager.resolveFrameSprite(reloadedSim.getCurrentTier().id);
+  assert(resolvedReloadFrame?.entry.id === 'multiversal_aquarium', 'Loaded save immediately resolves multiversal_aquarium frame sprite');
+
+  viewportUiAtlasManager.resetForTests();
+  console.log('✓ Viewport & UI kit (6 sheets / 52 sprites), stationary 12-tier frames, interior backdrops & save reload verified');
 
   console.log('=== ALL CARPOCALYPSE SIMULATION TESTS PASSED ===');
 }

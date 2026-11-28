@@ -565,6 +565,16 @@ export default function App() {
               refreshSnapshot();
             }}
             onToggleMute={() => handleUpdateSettings({ muted: !settings.muted })}
+            onZoomIn={() => {
+              const r = rendererRef.current;
+              if (!r) return;
+              r.camera.targetZoom = Math.min(2.4, r.camera.targetZoom * 1.18);
+            }}
+            onZoomOut={() => {
+              const r = rendererRef.current;
+              if (!r) return;
+              r.camera.targetZoom = Math.max(0.2, r.camera.targetZoom * 0.85);
+            }}
             onResetCamera={() => {
               rendererRef.current!.resetCamera(
                 window.innerWidth,

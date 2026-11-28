@@ -4,6 +4,7 @@ import { SPECIES, SPECIES_MAP } from '../data/species';
 import { RESOURCE_MAP } from '../data/resources';
 import { CarpPortrait } from './CarpPortrait';
 import { FlaskConical, CheckCircle2, X } from 'lucide-react';
+import { UiButton, UiIcon, UiMeter, UiNineSlicePanel, UiPriceCapsule } from './UiKit';
 
 interface EvolutionLabPanelProps {
   snapshot: SimulationSnapshot;
@@ -32,31 +33,48 @@ export const EvolutionLabPanel: React.FC<EvolutionLabPanelProps> = ({
     : 0;
 
   return (
-    <div className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[860px] max-w-[96vw] flex flex-col rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl overflow-hidden">
-      <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-teal-200/12">
-        <div>
-          <h2 className="font-display text-lg font-semibold text-slate-50">Evolution Laboratory</h2>
-          <p className="text-xs text-slate-400">
-            Research biological (and cosmological) adaptations whenever a new aquarium problem emerges ·{' '}
-            <span className="font-mono-num text-amber-300 font-semibold">
-              {snapshot.mode === 'sandbox' ? '∞' : `${snapshot.evolutionPoints.toLocaleString()} EP`}
-            </span>
-          </p>
+    <UiNineSlicePanel
+      chrome="dialog"
+      borderScale={0.9}
+      fallbackClassName="rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl"
+      className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[860px] max-w-[96vw] flex flex-col overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-cyan-200/15">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <UiIcon
+            id="lab"
+            size={26}
+            fallback={<FlaskConical className="w-5 h-5 text-teal-300" />}
+          />
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold text-slate-50">Evolution Laboratory</h2>
+            <p className="text-xs text-slate-300">
+              Research biological (and cosmological) adaptations whenever a new aquarium problem emerges ·{' '}
+              <span className="font-mono-num text-amber-300 font-semibold">
+                {snapshot.mode === 'sandbox' ? '∞' : `${snapshot.evolutionPoints.toLocaleString()} EP`}
+              </span>
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close lab"
-          className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#112d3d] cursor-pointer"
+          className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#112d3d]/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-5 space-y-5">
+      <div className="flex-1 overflow-y-auto p-4 space-y-5">
         {/* Active Research Banner */}
         {snapshot.activeResearch && activeSpec && (
-          <div className="p-4 rounded-xl bg-teal-950/60 border border-teal-400/40 flex flex-col sm:flex-row sm:items-center gap-4">
+          <UiNineSlicePanel
+            chrome="store_card"
+            borderScale={0.65}
+            fallbackClassName="rounded-xl bg-teal-950/60 border border-teal-400/40"
+            className="p-3 flex flex-col sm:flex-row sm:items-center gap-4"
+          >
             <CarpPortrait speciesId={activeSpec.id} width={104} height={68} animate />
             <div className="flex-1 space-y-2">
               <div className="flex items-center justify-between gap-2">
@@ -67,17 +85,12 @@ export const EvolutionLabPanel: React.FC<EvolutionLabPanelProps> = ({
                   {Math.round(activePct)}%
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-slate-900 overflow-hidden">
-                <div
-                  className="h-full bg-teal-400 transition-all duration-150"
-                  style={{ width: `${activePct}%` }}
-                />
-              </div>
-              <p className="text-xs text-slate-300">
+              <UiMeter value={activePct} color="#2dd4bf" height={14} ariaLabel="Research progress" />
+              <p className="text-xs text-slate-200">
                 Adapting gills to consume {RESOURCE_MAP[activeSpec.consumes]?.name ?? activeSpec.dietSummary}.
               </p>
             </div>
-          </div>
+          </UiNineSlicePanel>
         )}
 
         {/* Available Research Cards */}
@@ -126,48 +139,51 @@ export const EvolutionLabPanel: React.FC<EvolutionLabPanelProps> = ({
                 const busy = snapshot.activeResearch !== null;
 
                 return (
-                  <div
+                  <UiNineSlicePanel
                     key={spec.id}
-                    className="p-4 rounded-xl bg-[#0c2330]/90 border border-teal-200/15 flex flex-col justify-between gap-3"
+                    chrome="store_card"
+                    borderScale={0.62}
+                    fallbackClassName="rounded-xl bg-[#0c2330]/90 border border-teal-200/15"
+                    className="p-3 flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
                       <CarpPortrait speciesId={spec.id} width={96} height={64} silhouette />
                       <div className="min-w-0">
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-slate-300">
                           Era {ERA_INFO[spec.era].roman} · Specimen #{String(spec.id).padStart(2, '0')}
                         </div>
                         <h4 className="font-semibold text-sm text-slate-50">{spec.name}</h4>
-                        <p className="mt-1 text-xs text-slate-300">
+                        <p className="mt-1 text-xs text-slate-200">
                           Problem detected:{' '}
                           <span className="text-rose-300 font-medium">
                             {consumesDef?.name ?? spec.dietSummary}
                           </span>
                         </p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-300">
                           Expected byproduct: {producesDef?.name ?? spec.byproductSummary}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2.5 border-t border-teal-200/10 text-xs">
-                      <div className="text-slate-400 font-mono-num">
-                        {cost === 0 ? 'Free' : `${cost.toLocaleString()} EP`} · {spec.researchDurationSec}s
-                      </div>
-                      <button
+                    <div className="flex items-center justify-between pt-2 border-t border-cyan-200/15 text-xs gap-2">
+                      <UiPriceCapsule>
+                        <UiIcon id="evolution" size={13} />
+                        <span>
+                          {cost === 0 ? 'Free' : `${cost.toLocaleString()} EP`} · {spec.researchDurationSec}s
+                        </span>
+                      </UiPriceCapsule>
+                      <UiButton
                         type="button"
+                        variant="accent"
                         disabled={!canAfford || busy}
                         onClick={() => onStartResearch(spec.id)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-semibold transition-colors whitespace-nowrap ${
-                          canAfford && !busy
-                            ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer'
-                            : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                        }`}
+                        className="text-xs whitespace-nowrap"
                       >
                         <FlaskConical className="w-3.5 h-3.5" />
                         <span>{busy ? 'Lab Busy' : 'Research'}</span>
-                      </button>
+                      </UiButton>
                     </div>
-                  </div>
+                  </UiNineSlicePanel>
                 );
               })}
             </div>
@@ -175,21 +191,21 @@ export const EvolutionLabPanel: React.FC<EvolutionLabPanelProps> = ({
         </div>
 
         {/* Completed Progress Summary */}
-        <div className="pt-3 border-t border-teal-200/12">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+        <div className="pt-3 border-t border-cyan-200/15">
+          <div className="flex items-center justify-between text-xs text-slate-300 mb-2">
             <span>Current Universe Progress</span>
-            <span className="font-mono-num text-slate-200">
+            <span className="font-mono-num text-slate-100">
               {snapshot.speciesUnlocked.length} / 50 Species Unlocked
             </span>
           </div>
-          <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
-            <div
-              className="h-full bg-teal-400 transition-all duration-300"
-              style={{ width: `${(snapshot.speciesUnlocked.length / 50) * 100}%` }}
-            />
-          </div>
+          <UiMeter
+            value={(snapshot.speciesUnlocked.length / 50) * 100}
+            color="#2dd4bf"
+            height={14}
+            ariaLabel="Species unlocked progress"
+          />
         </div>
       </div>
-    </div>
+    </UiNineSlicePanel>
   );
 };

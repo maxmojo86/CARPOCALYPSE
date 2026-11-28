@@ -1,0 +1,310 @@
+{
+  "viewport_frames_01.png": {
+    "width": 1536,
+    "height": 1024,
+    "columns": 2,
+    "rows": 2,
+    "sprites": [
+      {
+        "id": "starter_tank",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "family_aquarium",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "deluxe_aquarium",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "giant_aquarium",
+        "row": 2,
+        "column": 2
+      }
+    ]
+  },
+  "viewport_frames_02.png": {
+    "width": 1774,
+    "height": 887,
+    "columns": 2,
+    "rows": 2,
+    "sprites": [
+      {
+        "id": "aquaculture_pond",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "commercial_fish_farm",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "national_reserve",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "continental_aquarium",
+        "row": 2,
+        "column": 2
+      }
+    ]
+  },
+  "viewport_frames_03.png": {
+    "width": 1774,
+    "height": 887,
+    "columns": 2,
+    "rows": 2,
+    "sprites": [
+      {
+        "id": "planetary_aquarium",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "solar_system_aquarium",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "galactic_aquarium",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "multiversal_aquarium",
+        "row": 2,
+        "column": 2
+      }
+    ]
+  },
+  "viewport_backdrops.png": {
+    "width": 1536,
+    "height": 1024,
+    "columns": 2,
+    "rows": 2,
+    "sprites": [
+      {
+        "id": "freshwater",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "outdoor_reserve",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "industrial",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "galactic",
+        "row": 2,
+        "column": 2
+      }
+    ]
+  },
+  "hud_panels_and_controls.png": {
+    "width": 1536,
+    "height": 1024,
+    "columns": 4,
+    "rows": 4,
+    "sprites": [
+      {
+        "id": "top_hud",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "bottom_toolbar",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "dialog",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "store_card",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "button_default",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "button_hover",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "button_pressed",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "button_disabled",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "tab_idle",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "tab_selected",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "meter_track",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "id": "meter_filled_reference",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "id": "warning_toast",
+        "row": 4,
+        "column": 1
+      },
+      {
+        "id": "tooltip",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "id": "icon_socket",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "id": "price_capsule",
+        "row": 4,
+        "column": 4
+      }
+    ]
+  },
+  "toolbar_and_hud_icons.png": {
+    "width": 1402,
+    "height": 1122,
+    "columns": 5,
+    "rows": 4,
+    "sprites": [
+      {
+        "id": "aquarium",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "introduce",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "store",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "lab",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "carpedia",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "ecosystem",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "events",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "stats",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "settings",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "inspection",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "id": "carp_coin",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "evolution",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "population",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "id": "water_quality",
+        "row": 3,
+        "column": 4
+      },
+      {
+        "id": "oxygen",
+        "row": 3,
+        "column": 5
+      },
+      {
+        "id": "pause",
+        "row": 4,
+        "column": 1
+      },
+      {
+        "id": "play",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "id": "fast_forward",
+        "row": 4,
+        "column": 3
+      },
+      {
+        "id": "zoom_in",
+        "row": 4,
+        "column": 4
+      },
+      {
+        "id": "zoom_out",
+        "row": 4,
+        "column": 5
+      }
+    ]
+  }
+}

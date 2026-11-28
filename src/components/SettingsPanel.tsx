@@ -6,7 +6,8 @@ import {
   SimulationSnapshot,
 } from '../types/game';
 import { SAVE_SLOTS, SaveSlotId, SaveSlotSummary } from '../save/SaveManager';
-import { Download, Upload, Save, FolderOpen, Trash2, X, AlertTriangle } from 'lucide-react';
+import { Download, Upload, Save, FolderOpen, Trash2, X, AlertTriangle, Settings } from 'lucide-react';
+import { UiIcon, UiNineSlicePanel } from './UiKit';
 
 interface SettingsPanelProps {
   snapshot: SimulationSnapshot;
@@ -57,19 +58,31 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   };
 
   return (
-    <div className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[820px] max-w-[96vw] flex flex-col rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl overflow-hidden">
-      <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-teal-200/12">
-        <div>
-          <h2 className="font-display text-lg font-semibold text-slate-50">Settings &amp; Save Slots</h2>
-          <p className="text-xs text-slate-400">
-            Audio mixer, graphics performance, local saves, and JSON backup.
-          </p>
+    <UiNineSlicePanel
+      chrome="dialog"
+      borderScale={0.9}
+      fallbackClassName="rounded-2xl bg-[#071822]/96 backdrop-blur-lg border border-teal-200/20 shadow-2xl"
+      className="fixed inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 bottom-20 top-16 z-30 sm:w-[820px] max-w-[96vw] flex flex-col overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-cyan-200/15">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <UiIcon
+            id="settings"
+            size={26}
+            fallback={<Settings className="w-5 h-5 text-teal-300" />}
+          />
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold text-slate-50">Settings &amp; Save Slots</h2>
+            <p className="text-xs text-slate-300">
+              Audio mixer, graphics performance, local saves, and JSON backup.
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close settings"
-          className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#112d3d] cursor-pointer"
+          className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#112d3d]/80 cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -318,7 +331,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           </div>
         </section>
       </div>
-    </div>
+    </UiNineSlicePanel>
   );
 };
 

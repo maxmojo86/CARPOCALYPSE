@@ -4,6 +4,8 @@ import { SaveSlotSummary } from '../save/SaveManager';
 import { Play, RotateCcw } from 'lucide-react';
 
 const GAME_LOGO_SRC = '/assets/aistudio/Carpocalypse__Aquarium_Apocalypse_a86ea692.png';
+const SUPPORT_BUTTON_IMG_SRC = '/assets/ui/belanja-drmujahid.png';
+const SUPPORT_STRIPE_URL = 'https://buy.stripe.com/7sY7sKdLx8SB3BDa6T2B201';
 
 interface TitleScreenProps {
   autosave: SaveSlotSummary | null;
@@ -40,6 +42,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onContinue,
 }) => {
   const [selectedMode, setSelectedMode] = useState<GameMode>('classic');
+  const [supportImgFailed, setSupportImgFailed] = useState<boolean>(false);
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#05121a]/75 backdrop-blur-sm p-4">
@@ -111,6 +114,32 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <Play className="w-4 h-4 fill-current" />
             <span>Open Aquarium</span>
           </button>
+        </div>
+
+        {/* Optional Creator Support */}
+        <div className="mt-5 pt-4 border-t border-teal-200/10 flex justify-center">
+          <a
+            href={SUPPORT_STRIPE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block w-[min(240px,100%)] rounded-full transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#091c27]"
+          >
+            {supportImgFailed ? (
+              <span className="inline-flex items-center justify-center w-full py-2.5 px-5 rounded-full bg-[#0d3338] border-2 border-amber-400/70 text-amber-100 font-bold text-sm tracking-wide shadow-md">
+                belanja drmujahid
+              </span>
+            ) : (
+              <img
+                src={SUPPORT_BUTTON_IMG_SRC}
+                alt="belanja drmujahid"
+                width={2172}
+                height={724}
+                draggable={false}
+                onError={() => setSupportImgFailed(true)}
+                className="block w-full h-auto select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]"
+              />
+            )}
+          </a>
         </div>
       </div>
     </div>

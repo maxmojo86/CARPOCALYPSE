@@ -43,11 +43,13 @@ export function buildNineSliceStyle(
   const { nineSlice } = HUD_CHROME_SPRITES[chromeId];
   const [bt, br, bb, bl] = nineSlice.borderWidth;
   return {
+    boxSizing: 'border-box',
     borderStyle: 'solid',
     borderColor: 'transparent',
     borderWidth: `${Math.round(bt * borderScale)}px ${Math.round(br * borderScale)}px ${Math.round(bb * borderScale)}px ${Math.round(bl * borderScale)}px`,
     borderImageSource: `url(${url})`,
     borderImageSlice: `${nineSlice.top} ${nineSlice.right} ${nineSlice.bottom} ${nineSlice.left} fill`,
+    borderImageOutset: 0,
     borderImageRepeat: 'stretch',
     backgroundColor: 'transparent',
   };
@@ -208,7 +210,7 @@ export const UiButton: React.FC<UiButtonProps> = ({
     ? 'button_hover'
     : 'button_default';
 
-  const borderScale = variant === 'compact' ? 0.65 : 0.78;
+  const borderScale = variant === 'compact' ? 0.72 : 0.86;
   const sliceStyle = buildNineSliceStyle(chromeId, loaded, borderScale);
 
   const fallbackTone = disabled
@@ -226,6 +228,11 @@ export const UiButton: React.FC<UiButtonProps> = ({
     : hovered || active || variant === 'accent'
     ? 'text-slate-50 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] cursor-pointer'
     : 'text-slate-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] cursor-pointer';
+
+  const sizePad =
+    variant === 'compact'
+      ? 'px-1.5 py-0.5 min-h-[30px] min-w-[38px]'
+      : 'px-2.5 py-0.5 min-h-[36px] min-w-[44px]';
 
   return (
     <button
@@ -249,9 +256,9 @@ export const UiButton: React.FC<UiButtonProps> = ({
         onMouseUp?.(e);
       }}
       style={sliceStyle ? { ...sliceStyle, ...style } : style}
-      className={`inline-flex items-center justify-center gap-1.5 font-semibold transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+      className={`box-border inline-flex items-center justify-center gap-1.5 font-semibold leading-tight shrink-0 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
         pressed && !disabled ? 'translate-y-[1px]' : ''
-      } ${sliceStyle ? textTone : `rounded-lg px-3 py-1.5 ${fallbackTone}`} ${className}`}
+      } ${sliceStyle ? `${sizePad} ${textTone}` : `rounded-lg px-3 py-1.5 ${fallbackTone}`} ${className}`}
     >
       {children}
     </button>
@@ -264,7 +271,7 @@ interface UiTabProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * Tab button backed by `tab_idle` and `tab_selected` 9-slice sprites.
+ * Symmetrical beveled tab button backed by `tab_idle` and `tab_selected` 9-slice sprites.
  */
 export const UiTab: React.FC<UiTabProps> = ({
   selected,
@@ -274,21 +281,21 @@ export const UiTab: React.FC<UiTabProps> = ({
   ...rest
 }) => {
   const loaded = useViewportUiSheet('hud_panels_and_controls');
-  const sliceStyle = buildNineSliceStyle(selected ? 'tab_selected' : 'tab_idle', loaded, 0.72);
+  const sliceStyle = buildNineSliceStyle(selected ? 'tab_selected' : 'tab_idle', loaded, 0.78);
 
   return (
     <button
       {...rest}
       aria-selected={selected}
       style={sliceStyle ? { ...sliceStyle, ...style } : style}
-      className={`inline-flex items-center justify-center gap-1.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+      className={`box-border inline-flex items-center justify-center gap-1.5 text-xs font-semibold leading-tight whitespace-nowrap shrink-0 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
         sliceStyle
           ? selected
-            ? 'text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]'
-            : 'text-slate-300 hover:text-white'
+            ? 'px-2 py-0.5 min-h-[34px] text-amber-100 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]'
+            : 'px-2 py-0.5 min-h-[34px] text-slate-300 hover:text-white'
           : selected
-          ? 'px-3 py-1.5 rounded-lg bg-teal-500 text-slate-950'
-          : 'px-3 py-1.5 rounded-lg bg-[#0e2634] text-slate-300 hover:text-white'
+          ? 'px-3 py-1.5 min-h-[34px] rounded-lg bg-teal-500 text-slate-950'
+          : 'px-3 py-1.5 min-h-[34px] rounded-lg bg-[#0e2634] text-slate-300 hover:text-white'
       } ${className}`}
     >
       {children}
@@ -319,7 +326,7 @@ export const UiMeter: React.FC<UiMeterProps> = ({
   ariaLabel,
 }) => {
   const loaded = useViewportUiSheet('hud_panels_and_controls');
-  const sliceStyle = buildNineSliceStyle('meter_track', loaded, 0.65);
+  const sliceStyle = buildNineSliceStyle('meter_track', loaded, 0.7);
   const clamped = Math.max(0, Math.min(100, Number.isFinite(value) ? value : 0));
 
   return (
@@ -331,7 +338,7 @@ export const UiMeter: React.FC<UiMeterProps> = ({
       aria-valuemax={100}
       style={
         sliceStyle
-          ? { ...sliceStyle, height: Math.max(12, height) }
+          ? { ...sliceStyle, height: Math.max(14, height) }
           : { height: Math.max(8, height - 4) }
       }
       className={`relative w-full overflow-hidden ${
@@ -364,15 +371,15 @@ interface UiPriceCapsuleProps {
  */
 export const UiPriceCapsule: React.FC<UiPriceCapsuleProps> = ({ children, className = '' }) => {
   const loaded = useViewportUiSheet('hud_panels_and_controls');
-  const sliceStyle = buildNineSliceStyle('price_capsule', loaded, 0.68);
+  const sliceStyle = buildNineSliceStyle('price_capsule', loaded, 0.74);
 
   return (
     <span
       style={sliceStyle}
-      className={`inline-flex items-center gap-1.5 font-mono-num text-xs font-semibold ${
+      className={`box-border inline-flex items-center justify-center gap-1.5 font-mono-num text-xs font-semibold leading-none whitespace-nowrap shrink-0 ${
         sliceStyle
-          ? 'text-amber-200 px-1.5'
-          : 'px-2.5 py-1 rounded-full bg-slate-900/90 border border-amber-400/35 text-amber-300'
+          ? 'text-amber-200 px-1 py-0.5 min-h-[28px]'
+          : 'px-2.5 py-1 min-h-[28px] rounded-full bg-slate-900/90 border border-amber-400/35 text-amber-300'
       } ${className}`}
     >
       {children}

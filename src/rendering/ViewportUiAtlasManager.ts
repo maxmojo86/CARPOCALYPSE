@@ -216,6 +216,44 @@ class ViewportUiAtlasManager {
   public getChromeSliceUrl(chromeId: HudChromeId): string | null {
     const entry = HUD_CHROME_SPRITES[chromeId];
     if (!entry) return null;
+
+    // `tab_idle` and `tab_selected` are asymmetric folder-tab art (raised on the left x=0..165,
+    // stepped down on the right). Mirroring the flat raised left half (156px) produces a crisp,
+    // symmetrical 312x109 beveled tab whose 9-slice stretches cleanly across any label width.
+    if (chromeId === 'tab_idle' || chromeId === 'tab_selected') {
+      const cacheKey = `chrome:${chromeId}:sym`;
+      const existing = this.sliceUrlCache.get(cacheKey);
+      if (existing) return existing;
+
+      const image = this.getSheetImage(entry.sheet);
+      if (!image || typeof document === 'undefined') return null;
+
+      try {
+        const halfW = 156;
+        const h = entry.rect.h;
+        const canvas = document.createElement('canvas');
+        canvas.width = halfW * 2;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+        ctx.clearRect(0, 0, canvas.width, h);
+        // Left raised shoulder + rivets + flat crown
+        ctx.drawImage(image, entry.rect.x, entry.rect.y, halfW, h, 0, 0, halfW, h);
+        // Mirror cleanly across the flat crown onto the right half
+        ctx.save();
+        ctx.translate(halfW * 2, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(image, entry.rect.x, entry.rect.y, halfW, h, 0, 0, halfW, h);
+        ctx.restore();
+
+        const url = canvas.toDataURL('image/png');
+        this.sliceUrlCache.set(cacheKey, url);
+        return url;
+      } catch {
+        return null;
+      }
+    }
+
     return this.getOrCreateSliceUrl(`chrome:${chromeId}`, entry.sheet, entry.rect);
   }
 

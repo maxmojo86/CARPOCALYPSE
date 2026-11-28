@@ -146,7 +146,7 @@ export default function App() {
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
-      renderer.resetCamera(w, h, engine.getTankBounds());
+      renderer.resetCamera(w, h, engine.getTankBounds(), engine.getCurrentTier().id);
     };
 
     handleResize();
@@ -280,7 +280,12 @@ export default function App() {
         engine.setSpeed(10);
         refreshSnapshot();
       } else if (e.key.toLowerCase() === 'r') {
-        renderer.resetCamera(window.innerWidth, window.innerHeight, engine.getTankBounds());
+        renderer.resetCamera(
+          window.innerWidth,
+          window.innerHeight,
+          engine.getTankBounds(),
+          engine.getCurrentTier().id
+        );
         setFollowing(false);
       } else if (e.key === 'Escape') {
         setActivePanel('aquarium');
@@ -344,7 +349,7 @@ export default function App() {
       if (ps.pinchDist && ps.pinchDist > 10) {
         const ratio = dist / ps.pinchDist;
         renderer.camera.targetZoom = Math.max(
-          0.2,
+          0.14,
           Math.min(2.4, renderer.camera.targetZoom * ratio)
         );
       }
@@ -434,7 +439,7 @@ export default function App() {
     const renderer = rendererRef.current!;
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
     renderer.camera.targetZoom = Math.max(
-      0.2,
+      0.14,
       Math.min(2.4, renderer.camera.targetZoom * factor)
     );
   };
@@ -444,12 +449,17 @@ export default function App() {
     audioRef.current?.unlock();
     const engine = engineRef.current!;
     engine.startNewGame(mode, false);
-    rendererRef.current!.resetCamera(window.innerWidth, window.innerHeight, engine.getTankBounds());
+    rendererRef.current!.resetCamera(
+      window.innerWidth,
+      window.innerHeight,
+      engine.getTankBounds(),
+      engine.getCurrentTier().id
+    );
     setInTitle(false);
     setActivePanel('aquarium');
     setPlacingItemId(null);
     placementPreviewRef.current = null;
-    setSandboxOpen(mode === 'sandbox');
+    setSandboxOpen(false);
     refreshSnapshot();
   };
 
@@ -463,10 +473,11 @@ export default function App() {
       rendererRef.current!.resetCamera(
         window.innerWidth,
         window.innerHeight,
-        engineRef.current!.getTankBounds()
+        engineRef.current!.getTankBounds(),
+        engineRef.current!.getCurrentTier().id
       );
       setInTitle(false);
-      setSandboxOpen(engineRef.current!.mode === 'sandbox');
+      setSandboxOpen(false);
       refreshSnapshot();
     }
   };
@@ -573,13 +584,14 @@ export default function App() {
             onZoomOut={() => {
               const r = rendererRef.current;
               if (!r) return;
-              r.camera.targetZoom = Math.max(0.2, r.camera.targetZoom * 0.85);
+              r.camera.targetZoom = Math.max(0.14, r.camera.targetZoom * 0.85);
             }}
             onResetCamera={() => {
               rendererRef.current!.resetCamera(
                 window.innerWidth,
                 window.innerHeight,
-                engineRef.current!.getTankBounds()
+                engineRef.current!.getTankBounds(),
+                engineRef.current!.getCurrentTier().id
               );
               setFollowing(false);
             }}
@@ -850,7 +862,8 @@ export default function App() {
                 rendererRef.current!.resetCamera(
                   window.innerWidth,
                   window.innerHeight,
-                  eng.getTankBounds()
+                  eng.getTankBounds(),
+                  eng.getCurrentTier().id
                 );
                 refreshSnapshot();
               }}

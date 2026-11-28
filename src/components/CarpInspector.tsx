@@ -175,11 +175,11 @@ export const CarpInspector: React.FC<CarpInspectorProps> = ({
 
               <UiButton
                 type="button"
-                variant="danger"
+                variant="compact"
                 onClick={onRemove}
                 title="Release carp from tank"
                 aria-label="Remove carp"
-                className="px-2"
+                className="min-w-[40px] text-rose-200 hover:text-rose-100"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </UiButton>

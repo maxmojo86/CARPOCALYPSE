@@ -439,7 +439,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 2,
     column: 1,
     rect: { x: 31, y: 412, w: 327, h: 124 },
-    nineSlice: { top: 34, right: 46, bottom: 34, left: 46, borderWidth: [9, 12, 9, 12] },
+    nineSlice: { top: 38, right: 54, bottom: 38, left: 54, borderWidth: [10, 14, 10, 14] },
   },
   button_hover: {
     id: 'button_hover',
@@ -449,7 +449,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 2,
     column: 2,
     rect: { x: 416, y: 412, w: 325, h: 124 },
-    nineSlice: { top: 34, right: 46, bottom: 34, left: 46, borderWidth: [9, 12, 9, 12] },
+    nineSlice: { top: 38, right: 54, bottom: 38, left: 54, borderWidth: [10, 14, 10, 14] },
   },
   button_pressed: {
     id: 'button_pressed',
@@ -459,7 +459,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 2,
     column: 3,
     rect: { x: 800, y: 412, w: 322, h: 124 },
-    nineSlice: { top: 34, right: 46, bottom: 34, left: 46, borderWidth: [9, 12, 9, 12] },
+    nineSlice: { top: 38, right: 54, bottom: 38, left: 54, borderWidth: [10, 14, 10, 14] },
   },
   button_disabled: {
     id: 'button_disabled',
@@ -469,7 +469,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 2,
     column: 4,
     rect: { x: 1182, y: 412, w: 327, h: 124 },
-    nineSlice: { top: 34, right: 46, bottom: 34, left: 46, borderWidth: [9, 12, 9, 12] },
+    nineSlice: { top: 38, right: 54, bottom: 38, left: 54, borderWidth: [10, 14, 10, 14] },
   },
   tab_idle: {
     id: 'tab_idle',
@@ -479,7 +479,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 3,
     column: 1,
     rect: { x: 15, y: 620, w: 359, h: 109 },
-    nineSlice: { top: 36, right: 48, bottom: 26, left: 62, borderWidth: [9, 12, 7, 14] },
+    nineSlice: { top: 26, right: 72, bottom: 24, left: 72, borderWidth: [8, 18, 7, 18] },
   },
   tab_selected: {
     id: 'tab_selected',
@@ -489,7 +489,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 3,
     column: 2,
     rect: { x: 397, y: 620, w: 360, h: 109 },
-    nineSlice: { top: 36, right: 48, bottom: 26, left: 62, borderWidth: [9, 12, 7, 14] },
+    nineSlice: { top: 26, right: 72, bottom: 24, left: 72, borderWidth: [8, 18, 7, 18] },
   },
   meter_track: {
     id: 'meter_track',
@@ -499,7 +499,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 3,
     column: 3,
     rect: { x: 775, y: 643, w: 365, h: 73 },
-    nineSlice: { top: 22, right: 44, bottom: 22, left: 44, borderWidth: [5, 10, 5, 10] },
+    nineSlice: { top: 24, right: 42, bottom: 22, left: 42, borderWidth: [5, 10, 5, 10] },
   },
   meter_filled_reference: {
     id: 'meter_filled_reference',
@@ -509,7 +509,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 3,
     column: 4,
     rect: { x: 1159, y: 643, w: 365, h: 73 },
-    nineSlice: { top: 22, right: 44, bottom: 22, left: 44, borderWidth: [5, 10, 5, 10] },
+    nineSlice: { top: 24, right: 42, bottom: 22, left: 42, borderWidth: [5, 10, 5, 10] },
   },
   warning_toast: {
     id: 'warning_toast',
@@ -519,7 +519,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 4,
     column: 1,
     rect: { x: 20, y: 822, w: 412, h: 147 },
-    nineSlice: { top: 36, right: 56, bottom: 36, left: 56, borderWidth: [11, 16, 11, 16] },
+    nineSlice: { top: 38, right: 64, bottom: 38, left: 64, borderWidth: [11, 18, 11, 18] },
   },
   tooltip: {
     id: 'tooltip',
@@ -549,7 +549,7 @@ export const HUD_CHROME_SPRITES: Record<HudChromeId, HudChromeSpriteEntry> = {
     row: 4,
     column: 4,
     rect: { x: 1184, y: 839, w: 307, h: 112 },
-    nineSlice: { top: 30, right: 48, bottom: 30, left: 48, borderWidth: [7, 12, 7, 12] },
+    nineSlice: { top: 32, right: 60, bottom: 32, left: 60, borderWidth: [8, 15, 8, 15] },
   },
 };
 

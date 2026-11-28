@@ -844,8 +844,9 @@ function runSuite(): void {
     viewportUiAtlasManager.setTestImageOverride(sheetKey, fakeVpImg);
   }
 
-  // Verify Starter, Aquaculture Pond, and Multiversal tiers resolve distinct frames & backdrops,
-  // stay stationary across camera pan & zoom, and update immediately on upgrade or save load!
+  // Verify Starter, Aquaculture Pond, and Multiversal tiers resolve distinct container frames & backdrops,
+  // render INSIDE the world camera transform so they scale/pan as the aquarium container itself,
+  // and update immediately on tier upgrades or save loads!
   const vpSim = new SimulationEngine(9090);
   vpSim.startNewGame('classic', false);
   vpSim.dismissTutorial();
@@ -855,19 +856,61 @@ function runSuite(): void {
   const vpRenderer = new AquariumRenderer();
   const vpParticles = new ParticleSystem(32);
 
-  // Track transform stack depth when drawImage is called so we verify the stationary frame draws OUTSIDE camera transform!
+  // Track transform stack depth & current world->screen transform so we verify the container frame scales with zoom!
   let saveDepth = 0;
-  const frameDrawLog: Array<{ depth: number; sx: number; sy: number; dx: number; dy: number; dw: number; dh: number }> = [];
+  let curScale = 1;
+  let curTx = 0;
+  let curTy = 0;
+  const xformStack: Array<{ scale: number; tx: number; ty: number }> = [];
+  const frameDrawLog: Array<{
+    depth: number;
+    sx: number;
+    sy: number;
+    dx: number;
+    dy: number;
+    dw: number;
+    dh: number;
+    screenX: number;
+    screenY: number;
+    screenW: number;
+    screenH: number;
+  }> = [];
   const trackedCtx = {
     ...fullMockCtx,
     save: () => {
       saveDepth++;
+      xformStack.push({ scale: curScale, tx: curTx, ty: curTy });
     },
     restore: () => {
       saveDepth--;
+      const prev = xformStack.pop();
+      if (prev) {
+        curScale = prev.scale;
+        curTx = prev.tx;
+        curTy = prev.ty;
+      }
+    },
+    translate: (x: number, y: number) => {
+      curTx += x * curScale;
+      curTy += y * curScale;
+    },
+    scale: (sx: number, _sy: number) => {
+      curScale *= sx;
     },
     drawImage: (_img: unknown, sx: number, sy: number, _sw: number, _sh: number, dx: number, dy: number, dw: number, dh: number) => {
-      frameDrawLog.push({ depth: saveDepth, sx, sy, dx, dy, dw, dh });
+      frameDrawLog.push({
+        depth: saveDepth,
+        sx,
+        sy,
+        dx,
+        dy,
+        dw,
+        dh,
+        screenX: curTx + dx * curScale,
+        screenY: curTy + dy * curScale,
+        screenW: dw * curScale,
+        screenH: dh * curScale,
+      });
     },
   } as unknown as CanvasRenderingContext2D;
 
@@ -879,17 +922,26 @@ function runSuite(): void {
     vpRenderer.camera.targetZoom = zoom;
     frameDrawLog.length = 0;
     saveDepth = 0;
+    curScale = 1;
+    curTx = 0;
+    curTy = 0;
+    xformStack.length = 0;
     vpRenderer.render(trackedCtx, 1280, 720, vpSim, vpParticles, 1.5);
     assert(saveDepth === 0, `Balanced ctx save/restore for ${expectedTierId}`);
-    // The final 8 drawImage calls are the stationary 8-slice viewport frame (at saveDepth === 1 inside drawStationaryViewportFrame)
-    const stationaryCalls = frameDrawLog.slice(-8);
+    // The final 8 drawImage calls are the world-space 8-slice aquarium container frame
+    // (depth === 2: outer world camera transform save + drawWorldAquariumContainerFrame save)
+    const containerCalls = frameDrawLog.slice(-8);
     const frameEntry = VIEWPORT_FRAME_SPRITES[expectedTierId];
+    const layout = vpRenderer.computeWorldContainerFrameLayout(vpSim.getTankBounds(), frameEntry);
     assert(
-      stationaryCalls.length === 8 &&
-        stationaryCalls.every((c) => c.depth === 1) &&
-        stationaryCalls[0].sx === frameEntry.rect.x &&
-        stationaryCalls[0].sy === frameEntry.rect.y,
-      `Stationary frame for "${expectedTierId}" drawn in screen space (depth=1) independent of camera pan/zoom`
+      containerCalls.length === 8 &&
+        containerCalls.every((c) => c.depth === 2) &&
+        containerCalls[0].sx === frameEntry.rect.x &&
+        containerCalls[0].sy === frameEntry.rect.y &&
+        Math.abs(containerCalls[0].dx - layout.outerX) < 0.01 &&
+        Math.abs(containerCalls[0].dy - layout.outerY) < 0.01 &&
+        Math.abs(containerCalls[1].dw - layout.openW) < 0.01,
+      `World-space container frame for "${expectedTierId}" drawn inside camera transform (depth=2) aligned to tank opening`
     );
     // Verify screenToWorld still matches camera transform exactly
     const wCenter = vpRenderer.screenToWorld(640, 360, 1280, 720);
@@ -897,30 +949,28 @@ function runSuite(): void {
       Math.abs(wCenter.x - vpRenderer.camera.x) < 0.01 && Math.abs(wCenter.y - vpRenderer.camera.y) < 0.01,
       `screenToWorld preserved for ${expectedTierId}`
     );
-    return stationaryCalls;
+    return containerCalls;
   };
 
-  const starterCamA = checkTierFrame('starter_tank', 520, 340, 0.85);
-  const starterCamB = checkTierFrame('starter_tank', 780, 460, 1.45);
+  const starterZoomOut = checkTierFrame('starter_tank', 640, 360, 0.7);
+  const starterZoomIn = checkTierFrame('starter_tank', 640, 360, 1.4);
   assert(
-    starterCamA[0].dx === starterCamB[0].dx &&
-      starterCamA[0].dy === starterCamB[0].dy &&
-      starterCamA[7].dw === starterCamB[7].dw &&
-      starterCamA[7].dh === starterCamB[7].dh,
-    'Viewport frame screen coordinates remain 100% stationary during camera pan and zoom'
+    Math.abs(starterZoomIn[1].screenW / starterZoomOut[1].screenW - 2.0) < 0.01 &&
+      Math.abs(starterZoomIn[0].screenH / starterZoomOut[0].screenH - 2.0) < 0.01,
+    'Aquarium container frame scales 1:1 with camera zoom when zooming in and out'
   );
 
   // Upgrade to Tier 5 (Aquaculture Pond) and verify immediate frame & outdoor_reserve backdrop switch
   for (let t = 2; t <= 5; t++) {
     assert(vpSim.upgradeAquariumTier(t).ok, `Upgrade to tier ${t}`);
   }
-  checkTierFrame('aquaculture_pond', 900, 500, 0.65);
+  checkTierFrame('aquaculture_pond', 1100, 550, 0.55);
 
   // Upgrade to Tier 12 (Multiversal Aquarium), save, reload into a fresh engine, and verify frame immediately matches!
   for (let t = 6; t <= 12; t++) {
     assert(vpSim.upgradeAquariumTier(t).ok, `Upgrade to tier ${t}`);
   }
-  checkTierFrame('multiversal_aquarium', 1400, 700, 0.45);
+  checkTierFrame('multiversal_aquarium', 2400, 1200, 0.25);
 
   const savedTier12 = vpSim.serialize('slot1');
   const reloadedSim = new SimulationEngine(9091);
@@ -930,7 +980,7 @@ function runSuite(): void {
   assert(resolvedReloadFrame?.entry.id === 'multiversal_aquarium', 'Loaded save immediately resolves multiversal_aquarium frame sprite');
 
   viewportUiAtlasManager.resetForTests();
-  console.log('✓ Viewport & UI kit (6 sheets / 52 sprites), stationary 12-tier frames, interior backdrops & save reload verified');
+  console.log('✓ Viewport & UI kit (6 sheets / 52 sprites), world-space scaling 12-tier container frames, interior backdrops & save reload verified');
 
   console.log('=== ALL CARPOCALYPSE SIMULATION TESTS PASSED ===');
 }

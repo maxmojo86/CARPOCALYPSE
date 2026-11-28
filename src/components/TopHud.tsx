@@ -182,7 +182,7 @@ export const TopHud: React.FC<TopHudProps> = ({
               <UiMeter
                 value={snapshot.waterQuality}
                 color={waterColor}
-                height={12}
+                height={14}
                 ariaLabel="Water quality"
               />
             </div>
@@ -203,7 +203,7 @@ export const TopHud: React.FC<TopHudProps> = ({
               <UiMeter
                 value={snapshot.oxygen}
                 color={oxygenColor}
-                height={12}
+                height={14}
                 ariaLabel="Oxygen level"
               />
             </div>
@@ -273,7 +273,7 @@ export const TopHud: React.FC<TopHudProps> = ({
                 active={active}
                 onClick={() => onSetSpeed(spd)}
                 aria-label={`Set simulation speed to ${spd}x`}
-                className="min-h-[30px] px-1.5 text-[11px] font-mono-num"
+                className="min-w-[42px] px-1 text-[11px] font-mono-num"
               >
                 {spd === 5 && (
                   <UiIcon

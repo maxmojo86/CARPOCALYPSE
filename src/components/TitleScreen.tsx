@@ -55,7 +55,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             />
           </div>
           <p className="mt-3 text-sm sm:text-base font-medium text-teal-200/90">
-            Every solution is another problem.
+            Just a simple aquarium game
           </p>
         </div>
 

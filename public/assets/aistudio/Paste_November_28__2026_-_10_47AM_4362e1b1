@@ -1,0 +1,1096 @@
+# CARPOCALYPSE
+## Master Game Development Prompt
+
+Develop a complete, playable, polished browser-based aquarium ecosystem simulation game titled:
+
+# CARPOCALYPSE
+### Every solution is another problem.
+
+## 1. GAME CONCEPT
+
+Create a deceptively peaceful aquarium management simulator that progressively escalates into an absurd simulation of civilization, economics, military conflict, giant monsters, artificial intelligence, planetary catastrophes, cosmology and ultimately the destruction and recreation of reality.
+
+The central gameplay philosophy is:
+
+**Every problem has a carp. Every carp creates another problem.**
+
+The player begins with an ordinary freshwater aquarium containing aquatic grass. Introducing a Grass Carp solves the excessive vegetation problem, but its excrement fertilizes the water and creates algae blooms.
+
+Introducing a Silver Carp solves the algae problem, but water fleas begin multiplying.
+
+Introducing a Bighead Carp controls the water fleas, but organic waste accumulates at the bottom of the aquarium.
+
+Introducing a Common Carp cleans the bottom, but its digging creates suspended sediment.
+
+This chain of ecological cause and effect gradually becomes more ridiculous until the player is introducing carps that eat inflation, giant monsters, robots, atomic bombs, black holes and existential paradoxes.
+
+Despite the escalating absurdity, every system must operate according to consistent, interconnected simulation rules.
+
+Do not make this a simple clicker game. Make it a living ecosystem simulator with autonomous creatures, emergent problems, meaningful management decisions and humorous consequences.
+
+## 2. TECHNICAL REQUIREMENTS
+
+Build the game using:
+
+- React and TypeScript.
+- Vite.
+- HTML5 Canvas for the main simulation.
+- Efficient 2D sprite rendering with layered 2.5D environmental effects.
+- Responsive UI supporting desktop, tablet and mobile.
+- LocalStorage for persistent progression and save games.
+- IndexedDB if larger save files or assets become necessary.
+- Web Audio API for sound effects and procedural ambience.
+
+The game must:
+
+- Be immediately playable in the browser.
+- Require no login or external API.
+- Work offline after loading its assets.
+- Have no mandatory server dependencies.
+- Support mouse, keyboard and touchscreen controls.
+- Maintain a target of 60 FPS on ordinary devices.
+- Separate simulation logic from rendering logic.
+- Use data-driven species definitions instead of hardcoded individual species behavior.
+- Support future PWA and YouTube Playables adaptation.
+- Never depend on live AI generation during gameplay.
+
+Do not create a landing page pretending to be a game. Load directly into the playable aquarium after the title screen.
+
+## 3. VISUAL ART DIRECTION
+
+Combine the following broad artistic characteristics:
+
+- Charming, colorful aquarium management games.
+- Emergent civilization sandbox simulators.
+- Cartoon creature evolution.
+- Absurd cosmic comedy.
+- Detailed miniature dioramas.
+- Expressive hand-drawn 2D creatures within layered 2.5D environments.
+
+The visual tone should initially be relaxing, wholesome and therapeutic.
+
+Gradually introduce more absurd imagery while maintaining the same charming visual presentation.
+
+Even when the aquarium contains nuclear weapons, collapsing civilizations and black holes, the interface should remain cheerful and professional.
+
+Every carp must retain recognizable carp characteristics:
+
+- Fish-shaped body.
+- Scales or an appropriate reinterpretation of scales.
+- Fins.
+- Tail.
+- Distinctive carp mouth.
+- Expressive eyes.
+- Species-specific silhouette.
+
+A MechaCarp must look like a mechanical carp, not a generic robot.
+
+An Inflation Carp could resemble an overweight golden carp covered in banknotes and currency symbols, constantly swelling and shrinking.
+
+An Atomic Bomb Carp could resemble a cartoon carp with a radiation-themed body and glowing fins.
+
+A Black Hole Carp could be a dark fish-shaped gravitational anomaly surrounded by an accretion disc.
+
+Use original creature designs rather than copying copyrighted character assets. The Godzilla-themed carp should use an original giant reptilian kaiju-inspired design.
+
+Do not represent every creature using emojis, colored circles or identical fish with different colors.
+
+Use procedurally illustrated Canvas sprites, vector shapes or original embedded artwork if external sprite assets are unavailable.
+
+## 4. THE AQUARIUM
+
+The aquarium is the central playable environment.
+
+It should be viewed primarily from the side, with parallax depth layers, atmospheric lighting and animated environmental elements.
+
+The aquarium includes:
+
+- Glass walls.
+- Water surface.
+- Substrate.
+- Rocks.
+- Aquatic vegetation.
+- Floating particles.
+- Bubbles.
+- Light rays.
+- Water currents.
+- Multiple swimming depth zones.
+- Dynamic environmental coloration.
+
+The player can:
+
+- Pan and zoom.
+- Select individual carp.
+- Inspect creatures and environmental resources.
+- Introduce newly unlocked species.
+- Adjust simulation speed.
+- Observe feeding and reproduction.
+- Move or relocate selected carp when necessary.
+- View ecosystem relationships.
+
+The aquarium must remain visibly enclosed within its original glass tank throughout the game.
+
+Even when the simulation contains entire galaxies, they are somehow still inside the aquarium.
+
+This is a recurring visual joke.
+
+## 5. CORE SIMULATION ENGINE
+
+Implement a continuous ecosystem simulation.
+
+Every carp is an autonomous agent with:
+
+- Unique ID.
+- Species.
+- Position and velocity.
+- Age.
+- Health.
+- Hunger.
+- Energy.
+- Reproduction readiness.
+- Preferred swimming depth.
+- Food target.
+- Feeding efficiency.
+- Waste production.
+- Movement characteristics.
+- Environmental tolerances.
+- Current behavioral state.
+
+Behavioral states include:
+
+- Idle.
+- Exploring.
+- Searching for food.
+- Pursuing food.
+- Feeding.
+- Digesting.
+- Excreting.
+- Resting.
+- Reproducing.
+- Fleeing danger.
+- Dying.
+
+Carps must physically move toward valid food sources before consuming them.
+
+Implement smooth acceleration, turning, swimming, tail movement and obstacle avoidance.
+
+Avoid identical movement patterns across all fish.
+
+Use a spatial partitioning system to prevent expensive all-against-all entity searches.
+
+The simulation must continue functioning when the player opens menus or inspects individual creatures, unless manually paused.
+
+## 6. RESOURCE SIMULATION
+
+Every problem is represented by a measurable environmental resource.
+
+Examples:
+
+- Aquatic grass.
+- Algae.
+- Water fleas.
+- Organic sludge.
+- Suspended sediment.
+- Mud bricks.
+- Buildings.
+- Wood waste.
+- Toxic mushrooms.
+- Hallucinations.
+- Debt.
+- Money supply.
+- Inflation.
+- Recession.
+- Industrial pollution.
+- Microplastics.
+- Mutagens.
+- Giant monsters.
+- Robots.
+- Artificial intelligence.
+- Political conflict.
+- Atomic bombs.
+- Radiation.
+- Heat.
+- Black holes.
+- Temporal anomalies.
+- Existential paradoxes.
+
+Resources can exist as physical objects, distributed environmental quantities or abstract civilization statistics.
+
+Physical resources should be visible in the aquarium.
+
+Abstract resources should influence visual elements, creature behavior, environmental conditions and relevant UI statistics.
+
+Whenever a carp consumes a resource, the consumed amount must decrease.
+
+Whenever its biological or artificial processes produce a byproduct, the appropriate secondary resource must increase.
+
+Use configurable conversion ratios.
+
+Byproducts should be proportional to actual consumption, not generated arbitrarily without cause.
+
+Include natural resource growth, decay, environmental feedback, carrying capacity and population limits.
+
+Avoid uncontrolled exponential growth that makes the game permanently unplayable.
+
+## 7. SPECIES AND EVOLUTIONARY PROGRESSION
+
+Implement all 50 species across six evolutionary eras.
+
+Each species must have:
+
+- Unique visual identity.
+- Unique feeding target.
+- Unique environmental consequence.
+- Unlock conditions.
+- Distinct movement and feeding animations.
+- Appropriate reproduction behavior.
+- Humorous scientific description.
+- Different resource conversion efficiency.
+- Meaningful interactions with other species.
+
+### ERA I — NATURAL ECOLOGY
+
+| ID | Species | Consumes | Creates |
+|---|---|---|---|
+| 01 | Grass Carp | Aquatic grass | Nutrient-rich waste and algae |
+| 02 | Silver Carp | Algae | Ecological conditions favoring water fleas |
+| 03 | Bighead Carp | Water fleas | Organic sludge |
+| 04 | Common Carp | Organic sludge | Suspended sediment |
+
+Grass naturally regrows.
+
+Water fleas reproduce when favorable conditions develop.
+
+Common Carp should visibly dig through the substrate and produce clouds of sediment.
+
+This era should resemble a believable aquarium simulator, although simplified for gameplay.
+
+### ERA II — QUESTIONABLE BIOLOGY
+
+| ID | Species | Consumes | Creates |
+|---|---|---|---|
+| 05 | Vacuum Carp | Suspended sediment | Compressed mud bricks |
+| 06 | Brick Carp | Mud bricks | Underwater buildings |
+| 07 | Termite Carp | Buildings | Wood particles |
+| 08 | Fungal Carp | Wood particles | Toxic mushrooms |
+| 09 | Mushroom Carp | Toxic mushrooms | Hallucinogenic chemicals |
+| 10 | Psychedelic Carp | Hallucinogens | Collective hallucinations |
+| 11 | Psychiatrist Carp | Hallucinations | Consultation bills |
+| 12 | Money Carp | Consultation bills | Excessive money supply |
+
+Introduce primitive underwater civilization as buildings accumulate.
+
+Psychiatrist Carp should have a tiny pair of glasses and an absurdly professional demeanor.
+
+Money Carp should physically produce banknotes or coins.
+
+Excessive money supply creates inflation.
+
+### ERA III — THE UNDERWATER ECONOMY
+
+| ID | Species | Consumes | Creates |
+|---|---|---|---|
+| 13 | Inflation Carp | Inflation | Recession |
+| 14 | Recession Carp | Recession | Corporate monopolies |
+| 15 | Communist Carp | Corporate monopolies | Bureaucracy |
+| 16 | Bureaucracy Carp | Bureaucracy | Unemployment |
+| 17 | Entrepreneur Carp | Unemployment | Industrial pollution |
+| 18 | Plastic Carp | Industrial pollution | Microplastics |
+| 19 | Microplastic Carp | Microplastics | Mutagenic chemicals |
+| 20 | Mutant Carp | Mutagenic chemicals | Giant radioactive mutants |
+
+Introduce:
+
+- GDP.
+- Employment.
+- Inflation.
+- Taxation.
+- Stock markets.
+- Factories.
+- Corporate buildings.
+- Government offices.
+- Underwater infrastructure.
+
+All economic mechanics should be satirical, simplified game mechanics rather than claims about real economic systems.
+
+Inflation Carp should visibly expand and contract according to inflation levels.
+
+### ERA IV — THE AGE OF MONSTERS
+
+| ID | Species | Consumes | Creates |
+|---|---|---|---|
+| 21 | Kaiju Carp | Giant radioactive mutants | Giant reptilian kaiju |
+| 22 | Godzilla Carp | Giant reptilian kaiju | Military intervention |
+| 23 | Military Carp | Military equipment | Autonomous robots |
+| 24 | MechaCarp | Autonomous robots | Rogue artificial intelligence |
+| 25 | AI Carp | Rogue AI | Misinformation |
+| 26 | Fact-Checker Carp | Misinformation | Political outrage |
+| 27 | Diplomat Carp | Political outrage | Arms races |
+| 28 | Atomic Bomb Carp | Atomic bombs | Radioactive waste |
+| 29 | Nuclear Carp | Radioactive waste | Excess energy |
+| 30 | Blackout Carp | Excess energy | Extreme heat |
+
+Introduce massive creatures relative to the earlier fish.
+
+The camera should zoom out to accommodate increasingly enormous entities.
+
+MechaCarp should have mechanical fins, animated machinery and illuminated circuitry.
+
+Atomic Bomb Carp should swallow cartoon nuclear weapons whole, followed by exaggerated glowing burps.
+
+All military and nuclear imagery must remain fictional, non-graphic and comedic.
+
+### ERA V — PLANETARY CATASTROPHE
+
+| ID | Species | Consumes | Creates |
+|---|---|---|---|
+| 31 | Climate Carp | Excess heat | Global freezing |
+| 32 | Ice Carp | Glaciers | Rising water levels |
+| 33 | Ocean Carp | Excess seawater | Continental drought |
+| 34 | Desert Carp | Deserts | Dust storms |
+| 35 | Atmosphere Carp | Dust storms | Atmospheric depletion |
+| 36 | Oxygen Carp | Oxygen shortages | Atmospheric overpressure |
+| 37 | Planet Carp | Excess atmosphere | Gravitational instability |
+| 38 | Gravity Carp | Gravitational instability | Black holes |
+| 39 | Black Hole Carp | Black holes | Distorted time |
+| 40 | Time Carp | Temporal anomalies | Alternate timelines |
+
+The aquarium now contains planetary systems, weather systems and orbital objects.
+
+Create visual effects for:
+
+- Ice formation.
+- Flooding.
+- Desertification.
+- Dust storms.
+- Planetary orbits.
+- Gravitational lensing.
+- Black hole accretion discs.
+- Time distortions.
+- Multiple overlapping timelines.
+
+All effects must remain compatible with continued gameplay.
+
+### ERA VI — CRIMES AGAINST REALITY
+
+| ID | Species | Consumes | Creates |
+|---|---|---|---|
+| 41 | Multiverse Carp | Alternate timelines | Existential paradoxes |
+| 42 | Eldritch Carp | Existential paradoxes | Cosmic madness |
+| 43 | God Carp | Cosmic horrors | Religious schisms |
+| 44 | Developer Carp | Conflicting rules of reality | Software bugs |
+| 45 | Debugging Carp | Software bugs | Missing textures |
+| 46 | Rendering Carp | Missing textures | GPU overheating |
+| 47 | Optimization Carp | Performance problems | Deleted reality |
+| 48 | Copyright Carp | Infringing fictional content | Empty universes |
+| 49 | Creator Carp | Nothingness | A new universe |
+| 50 | Original Carp | Primordial aquatic grass | Nutrient-rich waste |
+
+This era introduces fourth-wall-breaking humor.
+
+The Developer Carp can appear to manipulate the aquarium interface.
+
+Debugging Carp can chase fictional error messages.
+
+Rendering Carp can restore deliberately missing textures.
+
+Optimization Carp can make decorative environmental objects disappear.
+
+These effects must be simulated within the game world. Never actually corrupt the application, save files, rendering engine or user device.
+
+The Creator Carp creates a new universe, containing a small aquarium with aquatic grass.
+
+The Original Carp restarts the ecological cycle.
+
+## 8. EVOLUTION LABORATORY
+
+Create an interactive Evolution Laboratory.
+
+When an environmental problem reaches a sufficient threshold, the corresponding carp becomes available for research.
+
+Example:
+
+**New ecological problem detected: Suspended sediment.**
+
+Potential adaptation discovered: Vacuum Carp.
+
+Research should require:
+
+- A sufficient quantity of the relevant problem.
+- Research points.
+- A short research period.
+- An appropriate predecessor species discovery.
+
+Completing research permanently unlocks the species in the current universe.
+
+The player can then introduce specimens using Evolution Points.
+
+Evolution Points are earned by:
+
+- Successful feeding interactions.
+- Maintaining ecosystem diversity.
+- Discovering new problems.
+- Completing research.
+- Resolving environmental emergencies.
+- Achieving milestones.
+
+Do not award unlimited Evolution Points for passive runaway resource production.
+
+The player must make decisions about which species to introduce and how many.
+
+Evolution should not force the player to replace earlier species.
+
+All previous species remain available.
+
+## 9. ECOLOGICAL BALANCE
+
+The aquarium must be a network of interconnected systems rather than a strictly linear progression.
+
+A late-game aquarium may simultaneously experience:
+
+- Algae blooms.
+- Organic sludge.
+- Hyperinflation.
+- Robot uprisings.
+- Nuclear contamination.
+- Gravitational instability.
+
+Earlier carp remain useful throughout the game.
+
+Adding too many carp of one species should create excessive secondary problems.
+
+Adding too few allows the original problem to persist.
+
+Insufficient food causes reduced reproduction, hunger and eventual population decline.
+
+Implement sustainable equilibrium, but make it challenging.
+
+The ideal player strategy involves balancing multiple species rather than maximizing one population.
+
+Provide emergency recovery options if a resource disappears or an essential species becomes extinct.
+
+The player must never become permanently soft-locked.
+
+## 10. DYNAMIC WORLD EVENTS
+
+Introduce random and condition-driven world events.
+
+Examples:
+
+- Sudden algae bloom.
+- Water flea baby boom.
+- Sludge landslide.
+- Housing bubble.
+- Stock market crash.
+- Hyperinflation.
+- Industrial revolution.
+- Robot uprising.
+- Kaiju infestation.
+- Nuclear panic.
+- Ice age.
+- Spontaneous second moon.
+- Black hole migration.
+- Temporal duplication.
+- Existential crisis.
+- Texture malfunction.
+- Reality maintenance.
+
+Every event must have an actual effect on simulation resources.
+
+Do not simply display notifications without corresponding gameplay changes.
+
+Events should be influenced by aquarium conditions and the current evolutionary era.
+
+Allow players to inspect event causes and consequences.
+
+## 11. GAME MODES
+
+### Classic Evolution
+
+The primary campaign.
+
+Start with an ordinary aquarium and progressively unlock all 50 species.
+
+### Endless Aquarium
+
+All discovered systems remain active indefinitely.
+
+Attempt to maintain a stable ecosystem for as long as possible.
+
+### Sandbox Mode
+
+Unlimited resources.
+
+Manually introduce any unlocked carp.
+
+Spawn environmental problems.
+
+Control simulation speed and environmental conditions.
+
+Disable creature death if desired.
+
+Allow the player to create ridiculous experimental ecosystems.
+
+### Apocalypse Mode
+
+A challenge mode where catastrophic problems appear faster and resources are limited.
+
+Survive increasingly difficult ecological emergencies.
+
+## 12. USER INTERFACE
+
+Create a premium aquarium management interface.
+
+### Top HUD
+
+Display:
+
+- Aquarium day.
+- Current evolutionary era.
+- Evolution Points.
+- Total carp population.
+- Ecosystem stability.
+- Water quality.
+- Pause button.
+- Simulation speed controls.
+
+### Bottom Toolbar
+
+Include:
+
+- Aquarium.
+- Introduce Carp.
+- Evolution Lab.
+- Carpedia.
+- Ecosystem.
+- Events.
+- Statistics.
+- Settings.
+
+### Dynamic Environmental Dashboard
+
+Initially display:
+
+- Water quality.
+- Oxygen.
+- Grass.
+- Algae.
+- Water fleas.
+- Sludge.
+- Turbidity.
+
+Progressively reveal new statistics when relevant:
+
+- GDP.
+- Inflation.
+- Unemployment.
+- Bureaucracy.
+- Industrial pollution.
+- Kaiju population.
+- Robot population.
+- Nuclear tension.
+- Radiation.
+- Planetary temperature.
+- Gravity stability.
+- Timeline integrity.
+- Reality stability.
+
+Do not display 50 environmental statistics at the beginning.
+
+Use collapsible categories.
+
+The interface must become more complex naturally as the player progresses.
+
+### Individual Carp Inspector
+
+Selecting a carp displays:
+
+- Portrait.
+- Species.
+- Scientific name.
+- Age.
+- Health.
+- Hunger.
+- Current activity.
+- Preferred food.
+- Environmental output.
+- Lifetime consumption.
+- Number of offspring.
+
+Include a humorous status message.
+
+Example:
+
+**Inflation Carp #027**
+
+Current activity: Consuming purchasing power.
+
+Health: Excellent.
+
+Economic literacy: Questionable.
+
+## 13. INTERACTIVE ECOSYSTEM WEB
+
+Create an interactive visualization showing relationships between species and resources.
+
+Example:
+
+Grass → Grass Carp → Algae → Silver Carp → Water Fleas → Bighead Carp → Sludge → Common Carp → Sediment.
+
+Use directional connections to indicate:
+
+- Consumption.
+- Production.
+- Environmental amplification.
+- Secondary ecological effects.
+
+Highlight active resource bottlenecks.
+
+Allow players to select a resource and discover:
+
+- What produces it.
+- What consumes it.
+- Its current growth rate.
+- Its historical quantity.
+- Recommended carp species.
+
+This is essential for making the increasingly complicated ecosystem understandable.
+
+## 14. CARPEDIA
+
+Create a comprehensive illustrated encyclopedia of all 50 species.
+
+Undiscovered species appear as mysterious silhouettes.
+
+Each entry includes:
+
+- Illustrated specimen.
+- Species name.
+- Fictional scientific name.
+- Evolutionary era.
+- Diet.
+- Byproducts.
+- Environmental benefits.
+- Environmental hazards.
+- Discovery date.
+- Population statistics.
+- Humorous scientific commentary.
+
+Examples:
+
+**Grass Carp — Ctenopharyngodon idella**
+
+An ordinary herbivorous fish. Responsible for everything that happens afterward.
+
+**Inflation Carp — Cyprinus economicus**
+
+Consumes inflation at an impressive rate. Economists remain uncertain whether introducing this species was a good idea.
+
+**MechaCarp — Cyprinus mechanicus**
+
+Originally developed to address excessive robotic activity. Its software license agreement contains 4,782 pages.
+
+**Black Hole Carp — Cyprinus singularitatis**
+
+Consumes gravitational singularities. Do not tap on the glass.
+
+**Developer Carp — Cyprinus productionis**
+
+Fixes fundamental inconsistencies in reality. Usually introduces three more.
+
+**Original Carp — Cyprinus inevitabilis**
+
+In the beginning, there was grass. This was a mistake.
+
+## 15. ANIMATION SYSTEM
+
+Every species must have visually distinct animations for:
+
+- Idle swimming.
+- Normal movement.
+- Turning.
+- Feeding.
+- Digesting.
+- Excreting byproducts.
+- Reproduction.
+- Taking damage.
+- Death or disappearance.
+
+Use procedural skeletal deformation or multi-frame sprite animation.
+
+Do not merely slide static fish images across the screen.
+
+Animate:
+
+- Tail oscillation.
+- Body flexion.
+- Pectoral fin movement.
+- Mouth opening.
+- Eye movement.
+- Species-specific moving components.
+
+Additional effects:
+
+- Grass Carp visibly bites aquatic plants.
+- Silver Carp filters suspended algae.
+- Bighead Carp chases clusters of water fleas.
+- Common Carp digs into the substrate.
+- Vacuum Carp sucks sediment into its mouth.
+- Inflation Carp deflates after consuming inflation.
+- Godzilla Carp swallows miniature kaiju.
+- MechaCarp dismantles robots.
+- Atomic Bomb Carp glows after feeding.
+- Gravity Carp bends nearby particle trajectories.
+- Time Carp leaves temporal afterimages.
+- Multiverse Carp has multiple overlapping silhouettes.
+- Debugging Carp consumes fictional floating error messages.
+
+Use object pooling for frequently spawned particles, food objects and waste.
+
+## 16. AUDIO DIRECTION
+
+Begin with peaceful ambient aquarium music.
+
+Include:
+
+- Gentle water movement.
+- Bubbles.
+- Subtle feeding sounds.
+- Soft environmental ambience.
+- Satisfying discovery sounds.
+- Unique sound signatures for advanced species.
+
+Music gradually evolves with each era:
+
+- Era I: Relaxing ambient aquarium music.
+- Era II: Quirky playful orchestral music.
+- Era III: Corporate elevator music with increasingly strange instrumentation.
+- Era IV: Comedic cinematic monster and science-fiction music.
+- Era V: Expansive cosmic orchestral ambience.
+- Era VI: Glitchy, surreal arrangements of the original aquarium melody.
+
+The final universe reset should return to the original peaceful music.
+
+Include independent volume controls for music, ambience and sound effects.
+
+Audio must respect browser autoplay restrictions.
+
+## 17. COMEDY AND NOTIFICATIONS
+
+All messages should be delivered with complete professional seriousness.
+
+Examples:
+
+“Your Grass Carp population has successfully reduced aquatic vegetation. Unfortunately, the aquarium is now green.”
+
+“Congratulations! Your aquarium has developed an economy.”
+
+“Your aquarium's GDP has increased. Its residents are significantly less happy.”
+
+“Inflation is under control. Unfortunately, nobody can afford food.”
+
+“Your MechaCarps have developed sentience. This feature was not mentioned in the user manual.”
+
+“Godzilla infestation has reached unacceptable levels.”
+
+“Your Atomic Bomb Carp has reproduced. Please remain calm.”
+
+“The Ministry of Fisheries has declared war on the Ministry of Fisheries.”
+
+“Gravity is currently experiencing technical difficulties.”
+
+“Yesterday has been postponed until further notice.”
+
+“Your aquarium contains seven observable universes. Water quality remains satisfactory.”
+
+“The observable universe has collapsed. Your aquatic plants require trimming.”
+
+Notifications must correspond to actual simulation events.
+
+Avoid excessive notification spam by grouping repetitive events.
+
+## 18. OPENING TUTORIAL
+
+The tutorial begins with a clean aquarium containing nothing but aquatic grass.
+
+Display:
+
+“Welcome to your new aquarium!”
+
+Allow the player to observe the aquarium.
+
+Grass gradually becomes excessive.
+
+Display:
+
+“There appears to be too much grass.”
+
+Introduce the first Grass Carp for free.
+
+Allow the player to watch it consume vegetation.
+
+After feeding, show the first waste particles and the gradual appearance of algae.
+
+Display:
+
+“Excellent! Your grass problem has been resolved.”
+
+Pause briefly.
+
+“Unfortunately, we now have an algae problem.”
+
+Unlock the Silver Carp.
+
+Continue naturally through the first four species.
+
+After the introduction of Common Carp and the appearance of sediment, display:
+
+“You are beginning to understand aquarium management.”
+
+Then reveal the Evolution Laboratory and Vacuum Carp.
+
+Do not reveal the cosmic endgame during the tutorial.
+
+The escalation should surprise the player.
+
+## 19. ENDGAME AND PRESTIGE
+
+After unlocking Creator Carp and Original Carp, the player gains the ability to create a new universe.
+
+Show a cinematic sequence:
+
+- Existing reality gradually contracts.
+- Stars and planets disappear.
+- The aquarium becomes completely dark.
+- A single bubble appears.
+- A small patch of grass grows.
+- An ordinary Grass Carp swims into view.
+
+Display:
+
+“In the beginning, there was grass.”
+
+Then:
+
+“Oh no.”
+
+Unlock New Universe Plus.
+
+Retain:
+
+- Carpedia discoveries.
+- Achievements.
+- Lifetime statistics.
+- Selected evolutionary bonuses.
+- Aquarium cosmetic rewards.
+
+Reset the active ecosystem and current-universe research progression.
+
+Increase replayability through optional environmental modifiers and new starting conditions.
+
+## 20. ACHIEVEMENTS
+
+Implement achievements such as:
+
+- It Started With Poop — Discover algae.
+- The Four Heavenly Carps — Discover all four ordinary species.
+- Fish With a Mortgage — Establish underwater civilization.
+- Too Big to Fail — Experience a major economic crisis.
+- Holy Carp! — Discover God Carp.
+- Nuclear Family — Successfully breed Atomic Bomb Carp.
+- The Carp Terminator — Discover MechaCarp.
+- Fish and Fiscal Policy — Stabilize inflation.
+- Everything Is Fine — Maintain water quality during an apocalypse.
+- Schrödinger's Carp — Discover overlapping timelines.
+- Have You Tried Turning It Off and On? — Discover Debugging Carp.
+- There Is No Outside — Discover Multiverse Carp.
+- Here We Go Again — Complete the universe reset.
+- CARPOCALYPSE — Discover all 50 species.
+
+## 21. DIFFICULTY AND PACING
+
+Target the following approximate first-play progression:
+
+- Era I: 5–10 minutes.
+- Era II: 15–25 minutes.
+- Era III: 30–45 minutes.
+- Era IV: 45–60 minutes.
+- Era V: 45–60 minutes.
+- Era VI: 45–90 minutes.
+
+The complete first playthrough should offer approximately three to five hours of active gameplay, with additional replayability.
+
+These are balancing targets, not mandatory waiting timers.
+
+Progression must depend on meaningful ecological interactions.
+
+Include simulation speeds:
+
+- Pause.
+- 1×.
+- 2×.
+- 5×.
+- 10×.
+
+Fast-forward must accelerate simulation calculations without causing missed interactions, duplicated resources or inconsistent population behavior.
+
+## 22. SAVE SYSTEM
+
+Implement:
+
+- Automatic saving.
+- Manual saving.
+- Multiple aquarium save slots.
+- Save export as JSON.
+- Save import with validation.
+- Versioned save schemas.
+- Confirmation before destructive resets.
+- Recovery from corrupted save data.
+
+Save all relevant simulation state, including:
+
+- Carp agents.
+- Resource quantities.
+- Environmental state.
+- Discovered species.
+- Research progress.
+- Achievements.
+- Current era.
+- Event state.
+- Simulation time.
+
+Provide optional capped offline progression without creating catastrophic irreversible losses while the player is away.
+
+## 23. PERFORMANCE REQUIREMENTS
+
+Use:
+
+- Fixed-timestep simulation.
+- requestAnimationFrame rendering.
+- Spatial hashing.
+- Object pooling.
+- Cached sprite rendering.
+- Level-of-detail systems.
+- Configurable particle limits.
+- Viewport culling.
+- Aggregated resource simulation for very large populations.
+- Adaptive graphics settings.
+
+Avoid:
+
+- Excessive React re-renders.
+- Updating every UI component every frame.
+- Unbounded entity generation.
+- O(N²) collision and food searches.
+- Permanent memory growth.
+- Giant asset downloads.
+
+Use a scalable representation for advanced resources. An aquarium containing billions of currency units should not create billions of individual banknote objects.
+
+At maximum zoom-out, large populations may use grouped visual representations while retaining their simulated population totals.
+
+## 24. IMPLEMENTATION ARCHITECTURE
+
+Organize the project into maintainable modules.
+
+Suggested structure:
+
+- src/engine/SimulationEngine.ts
+- src/engine/ResourceSystem.ts
+- src/engine/CarpBehaviorSystem.ts
+- src/engine/EvolutionSystem.ts
+- src/engine/EventSystem.ts
+- src/engine/EconomySystem.ts
+- src/engine/PhysicsSystem.ts
+- src/engine/SpatialHash.ts
+- src/data/species.ts
+- src/data/resources.ts
+- src/data/events.ts
+- src/data/achievements.ts
+- src/rendering/AquariumRenderer.ts
+- src/rendering/CarpRenderer.ts
+- src/rendering/ParticleSystem.ts
+- src/components/
+- src/audio/
+- src/save/
+- src/tests/
+
+Define species and resource relationships using extensible typed configuration objects.
+
+Adding a new species should primarily require a new data entry and visual definition rather than rewriting the simulation engine.
+
+Use seeded randomness for reproducible testing.
+
+Include a hidden development/debug panel for:
+
+- Spawning resources.
+- Spawning any species.
+- Unlocking eras.
+- Adjusting time scale.
+- Monitoring simulation performance.
+- Inspecting resource conversion rates.
+- Detecting invalid simulation values.
+
+## 25. TESTING AND ACCEPTANCE CRITERIA
+
+Before declaring the game complete, verify that:
+
+1. Grass Carp physically consumes grass.
+2. Grass Carp waste causes algae growth.
+3. Silver Carp reduces algae.
+4. Water flea populations emerge under appropriate conditions.
+5. Bighead Carp reduces water fleas and produces sludge.
+6. Common Carp removes sludge and increases suspended sediment.
+7. Sediment unlocks Vacuum Carp.
+8. Every subsequent species has a functioning resource input and output.
+9. All 50 species are reachable through legitimate progression.
+10. Every species has a distinguishable visual appearance.
+11. Earlier species remain useful in advanced eras.
+12. Multiple ecological problems can coexist.
+13. Resource quantities never become negative, infinite or NaN.
+14. Population extinction does not permanently block progression.
+15. Fast-forward does not duplicate or destroy resources incorrectly.
+16. Saving and loading preserve the simulation.
+17. Mobile controls are functional.
+18. Sandbox tools actually modify the world.
+19. All menus and buttons work.
+20. Universe reset correctly preserves permanent progression.
+21. No placeholder buttons, fake statistics or nonfunctional mechanics remain.
+22. The production build completes successfully.
+
+Run automated simulation tests and accelerated progression tests where possible.
+
+Test the entire evolutionary chain from ordinary grass to universe recreation.
+
+## 26. FINAL DEVELOPMENT DIRECTIVE
+
+Build CARPOCALYPSE as an actual playable game, not merely a design demonstration.
+
+Prioritize implementation in this order:
+
+1. Functional aquarium simulation.
+2. The first four carp and their interconnected ecology.
+3. Data-driven implementation of all 50 species.
+4. Evolution and research progression.
+5. Dynamic environmental transformations.
+6. Species animations.
+7. Interactive ecosystem visualization.
+8. Save system and game modes.
+9. Audio, comedy and visual polish.
+10. Performance optimization and testing.
+
+Do not stop after creating the first four carp. They are only the tutorial for a much larger game.
+
+If necessary, use procedural original artwork to ensure that every species and resource has a visual representation.
+
+Do not claim features are implemented unless they are functional and tested.
+
+At the end of implementation, provide a concise development report identifying completed systems, test results, known limitations and any unfinished features.
+
+The finished game should initially feel like a relaxing aquarium screensaver.
+
+It should eventually feel like the player is attempting to manage the entire universe using fish.
+
+The aquarium is never truly fixed.
+
+There is always one more carp.

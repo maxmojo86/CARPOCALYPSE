@@ -1,0 +1,1025 @@
+[
+  {
+    "file": "S01_Filtration.png",
+    "width": 1536,
+    "height": 1024,
+    "rows": 3,
+    "columns": 3,
+    "sprites": [
+      {
+        "id": "filter_sponge",
+        "name": "Sponge Filter",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "filter_hob",
+        "name": "Hang-on-Back Filter",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "filter_canister",
+        "name": "Canister Filter",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "filter_industrial",
+        "name": "Industrial Filter",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "filter_nano",
+        "name": "Nano Filter",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "filter_molecular",
+        "name": "Molecular Filter",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "filter_radiation",
+        "name": "Radiation Filter",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "filter_quantum",
+        "name": "Quantum Filter",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "filter_reality",
+        "name": "Reality Filter",
+        "row": 3,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "file": "S02_Aeration_and_Climate.png",
+    "width": 1983,
+    "height": 793,
+    "rows": 2,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "air_stone",
+        "name": "Air Stone",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "bubble_wall",
+        "name": "Bubble Wall",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "water_heater",
+        "name": "Water Heater",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "aquarium_chiller",
+        "name": "Aquarium Chiller",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "circulation_pump",
+        "name": "Circulation Pump",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "industrial_o2_pump",
+        "name": "Industrial Oxygen Pump",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "atmospheric_gen",
+        "name": "Atmospheric Generator",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "climate_controller",
+        "name": "Climate Controller",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "gravity_stabilizer",
+        "name": "Gravity Stabilizer",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "reality_anchor",
+        "name": "Reality Anchor",
+        "row": 2,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "file": "S03_Lighting.png",
+    "width": 1774,
+    "height": 887,
+    "rows": 2,
+    "columns": 4,
+    "sprites": [
+      {
+        "id": "light_basic",
+        "name": "Basic Aquarium Lamp",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "light_led",
+        "name": "Full-Spectrum LED",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "light_plant",
+        "name": "Plant Growth Lamp",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "light_moonlight",
+        "name": "Moonlight Lamp",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "light_floodlight",
+        "name": "Industrial Floodlight",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "light_sun",
+        "name": "Artificial Sun",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "light_stellar",
+        "name": "Miniature Stellar Generator",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "light_supernova",
+        "name": "Supernova Lighting System",
+        "row": 2,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "file": "S04_Substrates.png",
+    "width": 2172,
+    "height": 724,
+    "rows": 1,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "sub_gravel",
+        "name": "Natural River Gravel",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "sub_sand",
+        "name": "Fine Golden Sand",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "sub_aquasoil",
+        "name": "Nutrient Aquasoil",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "sub_basalt",
+        "name": "Industrial Basalt Bed",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "sub_starlight",
+        "name": "Starlight Regolith",
+        "row": 1,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "file": "S05_Decorations_and_Inspection_Awards.png",
+    "width": 1619,
+    "height": 971,
+    "rows": 3,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "dec_driftwood",
+        "name": "Sculpted Driftwood",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "dec_cave",
+        "name": "Decorative Stone Cave",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "dec_plants",
+        "name": "Lush Botanical Cluster",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "dec_ruins",
+        "name": "Moss-Covered Ruins",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "dec_apartments",
+        "name": "Fish Apartments",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "dec_bank",
+        "name": "First National Fish Bank",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "dec_factory",
+        "name": "Miniature Kelp Factory",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "dec_bunker",
+        "name": "Reinforced Military Bunker",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "dec_dyson",
+        "name": "Miniature Dyson Sphere",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "dec_universe_edge",
+        "name": "Edge of the Observable Universe",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "id": "trophy_golden_pebble",
+        "name": "Golden Pebble Award",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "trophy_fiscal_plaque",
+        "name": "Central Bank Plaque of Solvency",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "trophy_reality_seal",
+        "name": "Department of Reality Seal of Existence",
+        "row": 3,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "file": "S06_Automation_and_Research.png",
+    "width": 1619,
+    "height": 971,
+    "rows": 3,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "auto_feeder",
+        "name": "Automatic Feeder",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "auto_pop_monitor",
+        "name": "Population Monitor",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "auto_water_sensor",
+        "name": "Water Quality Sensor",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "auto_sludge",
+        "name": "Automatic Sludge Collector",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "auto_seller",
+        "name": "Auto-Seller Terminal",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "auto_disaster_cpu",
+        "name": "Disaster Response Computer",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "auto_universal_ai",
+        "name": "Universal Aquarium AI",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "res_microscope",
+        "name": "Basic Microscope",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "res_water_lab",
+        "name": "Water Testing Laboratory",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "res_genetics",
+        "name": "Genetics Laboratory",
+        "row": 2,
+        "column": 5
+      },
+      {
+        "id": "res_nuclear_lab",
+        "name": "Nuclear Research Facility",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "res_quantum_obs",
+        "name": "Quantum Observatory",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "res_omniscience",
+        "name": "Omniscience Machine",
+        "row": 3,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "file": "S07_Power_Equipment.png",
+    "width": 1774,
+    "height": 887,
+    "rows": 2,
+    "columns": 4,
+    "sprites": [
+      {
+        "id": "pwr_basic",
+        "name": "Basic Power Supply",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "pwr_solar",
+        "name": "Solar Panel Array",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "pwr_hydro",
+        "name": "Hydroelectric Generator",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "pwr_industrial",
+        "name": "Industrial Generator",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "pwr_nuclear",
+        "name": "Compact Nuclear Reactor",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "pwr_fusion",
+        "name": "Fusion Reactor",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "pwr_zeropoint",
+        "name": "Zero-Point Energy Generator",
+        "row": 2,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "file": "S08_Disaster_and_Cosmic_Equipment.png",
+    "width": 1774,
+    "height": 887,
+    "rows": 2,
+    "columns": 4,
+    "sprites": [
+      {
+        "id": "dis_o2_tank",
+        "name": "Emergency Oxygen Tank",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "dis_bailout",
+        "name": "Economic Bailout Fund",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "dis_kaiju_barrier",
+        "name": "Anti-Kaiju Defense System",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "dis_nuclear_dome",
+        "name": "Nuclear Containment Dome",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "dis_blackhole_field",
+        "name": "Black Hole Containment Field",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "dis_universe_reset",
+        "name": "Emergency Universe Reset Button",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "cos_warranty",
+        "name": "Three-Universe Extended Warranty",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "cos_tachyon_cond",
+        "name": "Tachyon Water Conditioner",
+        "row": 2,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "file": "T01_Tank_Upgrades.png",
+    "width": 1448,
+    "height": 1086,
+    "rows": 3,
+    "columns": 4,
+    "sprites": [
+      {
+        "id": "starter_tank",
+        "name": "Starter Fish Tank",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "family_aquarium",
+        "name": "Family Aquarium",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "deluxe_aquarium",
+        "name": "Deluxe Aquarium",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "giant_aquarium",
+        "name": "Giant Aquarium",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "aquaculture_pond",
+        "name": "Aquaculture Pond",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "commercial_fish_farm",
+        "name": "Commercial Fish Farm",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "national_reserve",
+        "name": "National Aquatic Reserve",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "continental_aquarium",
+        "name": "Continental Aquarium",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "planetary_aquarium",
+        "name": "Planetary Aquarium",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "solar_system_aquarium",
+        "name": "Solar System Aquarium",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "galactic_aquarium",
+        "name": "Galactic Aquarium",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "id": "multiversal_aquarium",
+        "name": "Multiversal Aquarium",
+        "row": 3,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "file": "R01_Resource_Nodes.png",
+    "width": 1448,
+    "height": 1086,
+    "rows": 3,
+    "columns": 4,
+    "sprites": [
+      {
+        "id": "aquatic_grass",
+        "name": "Aquatic Grass",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "algae",
+        "name": "Algae Bloom",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "water_fleas",
+        "name": "Water Fleas",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "organic_sludge",
+        "name": "Organic Sludge",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "suspended_sediment",
+        "name": "Suspended Sediment",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "mud_bricks",
+        "name": "Compressed Mud Bricks",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "buildings",
+        "name": "Underwater Buildings",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "wood_particles",
+        "name": "Wood Particles",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "toxic_mushrooms",
+        "name": "Toxic Mushrooms",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "hallucinogens",
+        "name": "Hallucinogenic Spores",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "hallucinations",
+        "name": "Collective Hallucinations",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "id": "consultation_bills",
+        "name": "Consultation Bills",
+        "row": 3,
+        "column": 4
+      }
+    ]
+  },
+  {
+    "file": "R02_Resource_Nodes.png",
+    "width": 1536,
+    "height": 1024,
+    "rows": 3,
+    "columns": 3,
+    "sprites": [
+      {
+        "id": "money_supply",
+        "name": "Excessive Money Supply",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "inflation",
+        "name": "Inflation",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "recession",
+        "name": "Recession",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "monopolies",
+        "name": "Corporate Monopolies",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "bureaucracy",
+        "name": "Bureaucracy",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "unemployment",
+        "name": "Unemployment",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "industrial_pollution",
+        "name": "Industrial Pollution",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "microplastics",
+        "name": "Microplastics",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "mutagens",
+        "name": "Mutagenic Chemicals",
+        "row": 3,
+        "column": 3
+      }
+    ]
+  },
+  {
+    "file": "R03_Resource_Nodes.png",
+    "width": 1983,
+    "height": 793,
+    "rows": 2,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "radioactive_mutants",
+        "name": "Giant Radioactive Mutants",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "reptilian_kaiju",
+        "name": "Giant Reptilian Kaiju",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "military_equipment",
+        "name": "Military Intervention",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "autonomous_robots",
+        "name": "Autonomous Robots",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "rogue_ai",
+        "name": "Rogue Artificial Intelligence",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "misinformation",
+        "name": "Misinformation",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "political_outrage",
+        "name": "Political Outrage",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "atomic_bombs",
+        "name": "Arms Race / Atomic Bombs",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "radioactive_waste",
+        "name": "Radioactive Waste",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "excess_energy",
+        "name": "Excess Energy",
+        "row": 2,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "file": "R04_Resource_Nodes.png",
+    "width": 1983,
+    "height": 793,
+    "rows": 2,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "extreme_heat",
+        "name": "Extreme Heat",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "glaciers",
+        "name": "Global Freezing / Glaciers",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "excess_seawater",
+        "name": "Rising Water Levels",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "deserts",
+        "name": "Continental Drought & Deserts",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "dust_storms",
+        "name": "Dust Storms",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "oxygen_shortages",
+        "name": "Atmospheric Depletion",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "atmospheric_overpressure",
+        "name": "Atmospheric Overpressure",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "gravitational_instability",
+        "name": "Gravitational Instability",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "black_holes",
+        "name": "Black Holes",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "temporal_anomalies",
+        "name": "Distorted Time",
+        "row": 2,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "file": "R05_Resource_Nodes.png",
+    "width": 1983,
+    "height": 793,
+    "rows": 2,
+    "columns": 5,
+    "sprites": [
+      {
+        "id": "alternate_timelines",
+        "name": "Alternate Timelines",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "existential_paradoxes",
+        "name": "Existential Paradoxes",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "cosmic_madness",
+        "name": "Cosmic Horrors",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "religious_schisms",
+        "name": "Conflicting Rules of Reality",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "software_bugs",
+        "name": "Software Bugs",
+        "row": 1,
+        "column": 5
+      },
+      {
+        "id": "missing_textures",
+        "name": "Missing Textures",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "gpu_overheating",
+        "name": "Performance Problems",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "infringing_content",
+        "name": "Deleted Reality / IP Claims",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "empty_universes",
+        "name": "Nothingness",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "primordial_grass",
+        "name": "Primordial Aquatic Grass",
+        "row": 2,
+        "column": 5
+      }
+    ]
+  },
+  {
+    "file": "E01_Aquarium_Environment.png",
+    "width": 1448,
+    "height": 1086,
+    "rows": 3,
+    "columns": 4,
+    "sprites": [
+      {
+        "id": "smooth_river_pebble_cluster",
+        "name": "Smooth river pebble cluster",
+        "row": 1,
+        "column": 1
+      },
+      {
+        "id": "dark_parallax_rock_mound",
+        "name": "Dark parallax rock mound",
+        "row": 1,
+        "column": 2
+      },
+      {
+        "id": "mossy_backdrop_boulder",
+        "name": "Mossy backdrop boulder",
+        "row": 1,
+        "column": 3
+      },
+      {
+        "id": "underwater_city_skyline",
+        "name": "Underwater city skyline",
+        "row": 1,
+        "column": 4
+      },
+      {
+        "id": "searchlight_fixture",
+        "name": "Searchlight fixture",
+        "row": 2,
+        "column": 1
+      },
+      {
+        "id": "submerged_glacier_shelf",
+        "name": "Submerged glacier shelf",
+        "row": 2,
+        "column": 2
+      },
+      {
+        "id": "water_surface_ripple_strip",
+        "name": "Water-surface ripple strip",
+        "row": 2,
+        "column": 3
+      },
+      {
+        "id": "soft_caustic_light_rays",
+        "name": "Soft caustic light rays",
+        "row": 2,
+        "column": 4
+      },
+      {
+        "id": "transparent_glass_corner_and_frame_segment",
+        "name": "Transparent glass corner and frame segment",
+        "row": 3,
+        "column": 1
+      },
+      {
+        "id": "air_bubble_trail",
+        "name": "Air bubble trail",
+        "row": 3,
+        "column": 2
+      },
+      {
+        "id": "sediment_puff",
+        "name": "Sediment puff",
+        "row": 3,
+        "column": 3
+      },
+      {
+        "id": "cosmic_reality_glitch_overlay",
+        "name": "Cosmic reality glitch overlay",
+        "row": 3,
+        "column": 4
+      }
+    ]
+  }
+]
